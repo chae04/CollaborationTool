@@ -6,7 +6,6 @@ function Home() {
     const navigate = useNavigate();
 
     const handleLoginClick = () => {
-        // 조건쓰기 - 아이디랑 비번 맞는지 확인한 다음 이동
         navigate('/login');
     };
   return (
