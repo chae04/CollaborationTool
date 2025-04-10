@@ -24,8 +24,8 @@ function SideBar() {
       
       <CreateProjectModal
         isOpen={isProjectModalOpen}
-        onRequestClose={() => setIsProjectModalOpen(false)} // 닫기 버튼 누르면 닫기
-        onClick={() => setIsProjectModalOpen(true)} // 요것도 추가해야 함!
+        onRequestClose={() => setIsProjectModalOpen(false)}
+        onClick={() => setIsProjectModalOpen(true)}
 
       />
     </div>

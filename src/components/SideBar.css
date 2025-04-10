@@ -14,7 +14,7 @@
 }
 
 .sidebar.open {
-    left: 0; /* 열리면 왼쪽으로 나옴 */
+    left: 0;
 }
 
 #createProjectBtn {
