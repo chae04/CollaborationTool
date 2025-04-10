@@ -1,0 +1,28 @@
+.sidebar {
+    position: fixed;
+    top: 80px;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: left 0.3s ease; /* 부드럽게 이동 */
+    z-index: 1500;
+
+    flex-direction: row;
+
+}
+
+.sidebar.open {
+    left: 0; /* 열리면 왼쪽으로 나옴 */
+}
+
+#createProjectBtn {
+    width: 30px;
+    height: 30px;
+}
+
+#projectHeader {
+    display: flex;
+    justify-content: space-between;
+}
