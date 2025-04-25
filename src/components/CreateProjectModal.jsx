@@ -33,7 +33,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                 <input type='text' placeholder='프로젝트명'/>
                 <input type='text' placeholder='키' />
                 <select id="project" value={selectedAccess} onChange={handleChange}>
-                    <option value="" disabled hidden>액세스 수준</option>
+                    <option value="" disabled hidden>액세스 수준 선택</option>
                     <option value="private">비공개</option>
                     <option value="restricted">제한</option>
                     <option value="ongoing">진행 중</option>
