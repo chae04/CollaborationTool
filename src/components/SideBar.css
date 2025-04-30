@@ -8,6 +8,7 @@
     padding: 20px;
     transition: left 0.3s ease; /* 부드럽게 이동 */
     z-index: 1500;
+    background-color: white;
 
     flex-direction: row;
 

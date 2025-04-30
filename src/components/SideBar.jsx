@@ -21,11 +21,10 @@ function SideBar({isOpen, setIsOpen}) {
         {/* 여기에 프로젝트 목록 보여주기 */}
       </div>
       
+      {/* 프로젝트 생성 모달 */}
       <CreateProjectModal
         isOpen={isProjectModalOpen}
         onRequestClose={() => setIsProjectModalOpen(false)}
-        onClick={() => setIsProjectModalOpen(true)}
-
       />
     </div>
   )

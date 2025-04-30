@@ -1,7 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Modal from 'react-modal';
 import './InviteModal.css';
 
-function InviteModal() {
-    
+function InviteModal({isOpen, onRequestClose}) {
+    const [selectedRole, setSelectedRole] = useState('');
+
+    const handleChange = (e) => {
+        setSelectedRole(e.target.value);
+    }
+
+    return (
+        <Modal
+            isOpen={isOpen}
+            onRequestClose={onRequestClose}
+            contentLabel='팀 초대'
+            style={{
+                content: {
+                    // 나중에 제대로 중앙 맞추기
+                    width: '40%',
+                    height: '55%',
+                    left: '35%',
+                    top: '25%'
+                },
+                overlay: {
+                    zIndex: 2000
+                }
+            }}>
+            <h2>팀 초대</h2>
+            <form>
+                <input type='text' placeholder='이메일 입력'></input>
+                <select value={selectedRole} onChange={(handleChange)}>
+                    <option value="" disabled hidden>역할</option>"
+                    <option value="admin">관리자</option>
+                    <option value="member">구성원</option>
+                    <option value="viewer">조회자</option>
+                </select>
+                <button onClick={onRequestClose}>닫기</button>
+            </form>
+        </Modal>
+    )
 }
+
+export default InviteModal;
