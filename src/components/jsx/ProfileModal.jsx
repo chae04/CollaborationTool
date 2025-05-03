@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Modal from 'react-modal';
-import './ProfileModal.css';
+import '../css/ProfileModal.css';
 
 function Profile({ imageSrc, name, email }) {
   const [isOpen, setIsOpen] = useState(false);

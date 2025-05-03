@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Modal from 'react-modal';
-import './InviteModal.css';
+import '../css/InviteModal.css';
 
 function InviteModal({isOpen, onRequestClose}) {
     const [selectedRole, setSelectedRole] = useState('');

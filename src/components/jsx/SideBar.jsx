@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import sideBarImg from '../img/sideBar.png';
-import addProjectImg from '../img/addProject.png';
-import './SideBar.css';
+import sideBarImg from '../../img/sideBar.png';
+import addProjectImg from '../../img/addProject.png';
+import '../css/SideBar.css';
 import CreateProjectModal from './CreateProjectModal';
 
 function SideBar({isOpen, setIsOpen}) {

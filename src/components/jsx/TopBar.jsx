@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import './TopBar.css';
-import Profile from '../components/ProfileModal';
+import '../css/TopBar.css';
+import Profile from './ProfileModal';
 
 
 function TopBar() {

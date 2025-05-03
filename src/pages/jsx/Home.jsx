@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import SideBar from '../components/SideBar';
-import TopBar from '../components/TopBar';
+import SideBar from '../../components/jsx/SideBar';
+import TopBar from '../../components/jsx/TopBar';
 // import Profile from '../components/ProfileModal';
-import './Home.css';
+import '../css/Home.css';
 
 function Home() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);

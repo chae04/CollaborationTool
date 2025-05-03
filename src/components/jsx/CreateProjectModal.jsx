@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import Modal from 'react-modal';
-import './CreateProjectModal.css';
+import '../css/CreateProjectModal.css';
 import InviteModal from './InviteModal.jsx';
 
 function CreateProjectModal({ isOpen, onRequestClose }) {
