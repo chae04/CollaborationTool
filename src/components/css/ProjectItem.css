@@ -1,0 +1,8 @@
+.projectItem {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.projectItem:active {
+    background-color: rgba(249, 236, 223, 0.736);
+}

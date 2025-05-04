@@ -21,10 +21,15 @@ body, html {
 }
 
 #mainArea {
-    background-color: rgb(255, 242, 215);
+    background-color: rgba(249, 236, 223, 0.736);
     height: unset;
     flex: 1;
     transition: margin-left 0.3s ease;
+    padding: 20px;
+}
+
+#mainHeader {
+    border-bottom: 1px solid black;
 }
 
 #profile {
