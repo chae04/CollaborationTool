@@ -10,6 +10,8 @@ function Home() {
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
 
+
+  //서버 테스트용
   useEffect(() => {
     if (selectedProject) {
       console.log("API 요청 보냄");  // 추가
