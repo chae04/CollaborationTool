@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SideBar from '../../components/jsx/SideBar';
 import TopBar from '../../components/jsx/TopBar';
@@ -8,9 +8,27 @@ import '../css/Home.css';
 function Home() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true); // 사이드바 열렸는지 확인
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
+  const [projectData, setProjectData] = useState(null);
+
+
+  //서버 테스트용
+  useEffect(() => {
+    if (selectedProject) {
+      console.log("API 요청 보냄");  // 추가
+      fetch(`${process.env.REACT_APP_API_URL}/api/test/`)
+        .then((res) => res.json())
+        .then((data) => {
+          console.log("서버 응답:", data);  // 추가
+          setProjectData(data);
+        })
+        .catch((err) => console.error('API 요청 실패:', err));
+    }
+  }, [selectedProject]);
+
 
   // 선택된 프로젝트의 상세내용 출력
   const projectDetail = (name) => {
+    console.log("선택된 프로젝트:", name); //test용 삭제할거
     setSelectedProject(name);
   }
 
