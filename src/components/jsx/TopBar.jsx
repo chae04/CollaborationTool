@@ -5,14 +5,9 @@ import Profile from './ProfileModal';
 
 
 function TopBar() {
-    const navigate = useNavigate();
-    const handleSignInClick = () => {
-        navigate('/login');
-      };
-
     return (
         <div id='topBar'>
-            <button id='signInBtn' onClick={handleSignInClick}>Sign in</button>
+            {/* <button id='signInBtn' onClick={handleSignInClick}>Sign in</button> */}
             <Profile imageSrc='https://lrl.kr/dCLuU' name='박재원' email='jaewon@example.com'/>
         </div>
     )

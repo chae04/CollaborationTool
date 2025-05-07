@@ -53,3 +53,9 @@ body, html {
 .mainShifted {
     margin-left: 250px; /* 사이드바 너비만큼 밀기 */
 }
+
+#projectHeader {
+    display: flex;
+    justify-content: inherit;
+    align-items: center;
+}

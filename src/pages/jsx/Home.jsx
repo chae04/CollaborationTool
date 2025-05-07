@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SideBar from '../../components/jsx/SideBar';
 import TopBar from '../../components/jsx/TopBar';
-// import Profile from '../components/ProfileModal';
+import ManageProjectModal from '../../components/jsx/ManageProjectModal';
+
+import manageProjecImg from '../../img/manageProject.png';
 import '../css/Home.css';
 
 function Home() {
@@ -48,13 +50,19 @@ function Home() {
             <p>프로젝트</p>
             {selectedProject ? (
               <div>
-                <h2>{selectedProject}</h2>
-                <button>보드</button>
-                <button>백로그</button>
-                <button>목록</button>
+                <div id='projectHeader'>
+                  <h2>{selectedProject}</h2>
+                  <ManageProjectModal />
+                </div>
+                <div>
+                  <button>보드</button>
+                  <button>백로그</button>
+                  <button>목록</button>
+                </div>
 
               </div>
             ) : (
+              // 사용자가 아직 프로젝트 선택하기 전, 리스트 가장 상단에 있는 프로젝트 상세내용 띄워주도록 수정하기
               <h2>프로젝트를 선택해주세요.</h2>
             )}
           </div>
