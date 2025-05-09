@@ -2,22 +2,21 @@ import React, { useState } from 'react';
 import Modal from 'react-modal';
 import '../css/ProfileModal.css';
 
-function Profile({ imageSrc, name, email }) {
-  const [isOpen, setIsOpen] = useState(false);
+function Profile({name, email, IsProfileOpen, onRequestClose}) {
   
   return (
     <div>
-      <img id='profile' src={imageSrc} alt='프로필' onClick={() => setIsOpen(true)} />
+      {/* <img id='profile' src={imageSrc} alt='프로필' onClick={() => setIsOpen(true)} /> */}
 
       <Modal
-        isOpen={isOpen}
-        onRequestClose={() => setIsOpen(false)}
+        isOpen={IsProfileOpen}
+        onRequestClose={onRequestClose}
         contentLabel='사용자 정보'
         style={{
           content: {
             width: '20%',
             height: '30%',
-            left: '75%'
+            left: '78%'
           },
           overlay: {
             zIndex: 2000
@@ -27,7 +26,7 @@ function Profile({ imageSrc, name, email }) {
         <h2>사용자 정보</h2>
         <p>이름: {name}</p>
         <p>이메일: {email}</p>
-        <button onClick={() => setIsOpen(false)}>닫기</button>
+        <button onClick={onRequestClose}>닫기</button>
       </Modal>
     </div>
   );

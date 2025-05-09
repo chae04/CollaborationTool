@@ -37,7 +37,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                         zIndex: 2000
                     }
                 }}
-                >
+            >
                 <h2>프로젝트 생성</h2>
 
                 <form id='createProjectForm'>
