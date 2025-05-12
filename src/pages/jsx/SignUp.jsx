@@ -11,14 +11,17 @@ function SignUp() {
 
   return (
     <div id="signUpBox">
-        <h2>회원가입</h2>
+        <h2>회원가입</h2> <br/>
         <form>
-            <input type="text" placeholder="E-mail"/>
-            <button>본인확인</button> <br/>
-            <input type="password" placeholder="비밀번호"/> <br/>
-            <input type="password" placeholder="비밀번호 확인"/> <br/>
-
-            <button onClick={handleLoginClick}>회원가입</button> <br/>  
+            <label for="checkEmail">이메일</label>
+            <input id="checkEmail" type="text" placeholder="이메일 입력"/>
+            <button id="checkOwnBtn">본인확인</button> <br/>
+            <label for="makePw">비밀번호</label>
+            <input id="makePw" type="password" placeholder="비밀번호 입력(특수문자 포함 8자 이상)"/> <br/>
+            <label for="checkPw">비밀번호 확인</label>
+            <input id="checkPw" type="password" placeholder="비밀번호 재입력"/> <br/>
+            <hr/>
+            <button id="signUpBtn" onClick={handleLoginClick}>회원가입</button> <br/>  
         </form>
     </div>
   );

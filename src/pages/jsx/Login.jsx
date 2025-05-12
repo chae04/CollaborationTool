@@ -17,14 +17,16 @@ function Login() {
 
   return (
     <div id="loginBox">
-      <h2>로그인</h2>
+      <h2>로그인</h2> <br/>
       <form>
-        <input type="text" placeholder="아이디"/> <br/>
-        <input type="password" placeholder="비밀번호"/> <br/>
+        <label for="userId">아이디</label>
+        <input id="userId" type="text" placeholder="아이디 입력"/> <br/>
+        <label for="userPw">비밀번호</label>
+        <input id="userPw" type="password" placeholder="비밀번호 입력"/> <br/>
 
         <button id='loginBtn' onClick={handleLoginClick}>로그인</button> <br/>
         <hr />
-        <button>Google로 로그인</button> <br/>
+        <button id='socialBtn'>Google 로그인</button> <br/>
         <button id='signUpBtn' onClick={handleSignUpClick}>회원가입</button>
   
       </form>
