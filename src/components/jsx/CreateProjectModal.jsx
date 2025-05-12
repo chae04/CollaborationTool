@@ -10,7 +10,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
     // 액세스 수준 저장
     const handleChange = (e) => {
         setSelectedAccess(e.target.value);
-      };
+    };
 
     // 프로젝트 생성 모달 닫고, 팀원 초대 모달 열기
     const handleInvite = (e) => {

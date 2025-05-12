@@ -1,0 +1,9 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    background-color: rgb(247, 243, 243);
+    margin: 10px;
+}

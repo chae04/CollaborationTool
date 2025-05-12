@@ -2,9 +2,23 @@ import React, { useState } from 'react';
 import '../css/ManageProjectModal.css';
 import manageProjectImg from '../../img/manageProject.png';
 import Modal from 'react-modal';
+import InviteModal from './InviteModal';
 
 function ManageProjectModal() {
     const [isManageProjectOpen, setIsManageProjectOpen] = useState(false); // 프로젝트 관리 모달 열렸는지 확인
+    const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+
+    const handleInvite = (e) => {
+        e.preventDefault();
+        setIsManageProjectOpen(false);
+        setIsInviteModalOpen(true);
+    };
+
+    const handleDeleteModal = (e) => {
+        e.preventDefault();
+        setIsManageProjectOpen(false);
+        alert('프로젝트를 정말 삭제하시겠습니까?');
+    }
 
     return (
         <div>
@@ -23,11 +37,17 @@ function ManageProjectModal() {
                     }
                 }}
                 >
-                <button>사용자 추가</button>
-                <button>프로젝트 삭제</button>
+                <button onClick={handleInvite}>사용자 추가</button>
+                <button onClick={handleDeleteModal}>프로젝트 삭제</button>
                 
                 <button onClick={() => setIsManageProjectOpen(false)}>닫기</button>
             </Modal>
+
+            {/* 팀원 초대 모달 */}
+            <InviteModal
+                isOpen={isInviteModalOpen}
+                onRequestClose={() => setIsInviteModalOpen(false)}
+            />
         </div>
     )
 }

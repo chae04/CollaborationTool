@@ -22,7 +22,7 @@ function Login() {
         <input type="text" placeholder="아이디"/> <br/>
         <input type="password" placeholder="비밀번호"/> <br/>
 
-        <button onClick={handleLoginClick}>로그인</button> <br/>
+        <button id='loginBtn' onClick={handleLoginClick}>로그인</button> <br/>
         <hr />
         <button>Google로 로그인</button> <br/>
         <button id='signUpBtn' onClick={handleSignUpClick}>회원가입</button>
