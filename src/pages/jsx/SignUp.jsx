@@ -12,7 +12,7 @@ function SignUp() {
   return (
     <div id="signUpBox">
         <h2>회원가입</h2> <br/>
-        <form>
+        <form id='signUpForm'>
             <label for="checkEmail">이메일</label>
             <input id="checkEmail" type="text" placeholder="이메일 입력"/>
             <button id="checkOwnBtn">본인확인</button> <br/>

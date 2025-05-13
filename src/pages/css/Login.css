@@ -33,7 +33,7 @@ body, html {
 label{
     width: 100%;
     display: block;
-    margin: 3%;
+    /* margin: 3%; */
     font-size: 13px;
 }
 
