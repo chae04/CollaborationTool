@@ -6,6 +6,20 @@ function Board() {
     const data = [
         {id: 'todo', title: '할 일', cards: [
             {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
+            {id: 'card-1', content: '스크럼 제목 들어가기'},
             {id: 'card-2', content: '무엇을 완료해야합니까?'}
         ]},
         {id: 'in-progress', title: '진행 중', cards: [
