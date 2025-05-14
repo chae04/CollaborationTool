@@ -10,9 +10,6 @@ function SideBar({isOpen, setIsOpen, onProjectSelect}) {
 
   return (
     <div>
-      {/* 사이드바가 열려있으면 닫고, 닫혀있으면 열고 */}
-      <img id='sideBarBtn' src={sideBarImg} alt='사이드바' onClick={() => setIsOpen(!isOpen)} />
-
       {/* 사이드바 */}
       <div id='projectList' className={`sidebar ${isOpen ? 'open' : ''}`}>
         <div id='projectHeader'>

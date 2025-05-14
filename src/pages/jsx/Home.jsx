@@ -50,7 +50,12 @@ function Home() {
   return (
     <div id='layoutContainer'>
       {/* 상단바 */}
-      <div id='topBar'> <TopBar /> </div>
+      <div id='topBar'> 
+        <TopBar 
+          isSidebarOpen={isSidebarOpen}
+          setIsSidebarOpen={setIsSidebarOpen}
+        /> 
+      </div>
 
       {/* 본문 전체 */}
       <div id='bodyArea'>

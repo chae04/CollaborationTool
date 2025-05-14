@@ -2,10 +2,11 @@ import React, {useState} from 'react';
 import '../css/TopBar.css';
 import Profile from './ProfileModal';
 import Notification from './NotificationModal';
+import sideBarImg from '../../img/sideBar.png';
 import BellImg from '../../img/bell.png';
 import ProfileImg from '../../img/Profile.png';
 
-function TopBar() {
+function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     const [IsProfileOpen, setIsProfileOpen] = useState(false);
     const [IsNotificationOpen, setIsNotificationOpen] = useState(false);
 
@@ -19,7 +20,7 @@ function TopBar() {
     
     return (
         <div id='topBar'>
-            {/* <button id='signInBtn' onClick={handleSignInClick}>Sign in</button> */}
+            <img id='sideBarBtn' src={sideBarImg} alt='사이드바' onClick={() => setIsSidebarOpen(!isSidebarOpen)} />
             <img src={BellImg} id='bellImg' onClick={openNotification}/>
             <img src={ProfileImg} id='profileImg' onClick={openProfile}/>
 
