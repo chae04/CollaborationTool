@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+button {
+    cursor: pointer;
+}
+
 #layoutContainer {
     display: flex;
     flex-direction: column;
@@ -18,7 +22,7 @@
 }
 
 #mainArea {
-    background-color: rgba(249, 236, 223, 0.736);
+    background-color: rgb(253, 245, 237);
     height: unset;
     flex: 1;
     transition: margin-left 0.3s ease;
@@ -60,12 +64,21 @@
 #boardBtn, #backLogBtn, #listBtn {
     width: 100px;
     height: 30px;
-    border: 1px solid black;
     padding: 10px;
     margin: 0px 10px 5px 0px;
+    background-color: rgb(253, 245, 237);
+    border: none;
+    border-radius: 7px;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#boardBtn:hover, #backLogBtn:hover, #listBtn:hover {
+    color: rgb(255, 128, 0);
 }
 
 #mainBody {
     height: 90%;
     width: auto;
 }
+
