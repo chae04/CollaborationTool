@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/Login.css';
 
 function Login() {
   const navigate = useNavigate();
+  const [apiMessage, setApiMessage] = useState('');  // 🔔 응답 메시지 상태
 
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_API_URL}/api/test/`)
+      .then((res) => res.json())
+      .then((data) => setApiMessage(data.message))
+      .catch(() => setApiMessage('서버 연결 실패'));
+  }, []);
   const handleSignUpClick = () => {
     navigate('/signup')
   }
@@ -30,6 +37,12 @@ function Login() {
         <button id='signUpBtn' onClick={handleSignUpClick}>회원가입</button>
   
       </form>
+      {/* ✅ 응답 메시지 출력 위치 – form 바깥쪽에 추가 */}
+        {apiMessage && (
+          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#555', textAlign: 'center' }}>
+    🔔      {apiMessage}
+          </p>
+      )}
     </div>
   );
 }

@@ -15,18 +15,9 @@ function Home() {
   const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
 
   //서버 테스트용
-  useEffect(() => {
-    if (selectedProject) {
-      console.log("API 요청 보냄");  // 추가
-      fetch(`${process.env.REACT_APP_API_URL}/api/test/`)
-        .then((res) => res.json())
-        .then((data) => {
-          console.log("서버 응답:", data);  // 추가
-          setProjectData(data);
-        })
-        .catch((err) => console.error('API 요청 실패:', err));
-    }
-  }, [selectedProject]);
+useEffect(() => {
+  console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+}, []);
 
 
   // 선택된 프로젝트의 상세내용 출력
