@@ -6,12 +6,17 @@ function Login() {
   const navigate = useNavigate();
   const [apiMessage, setApiMessage] = useState('');  // 🔔 응답 메시지 상태
 
-  useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/api/test/`)
-      .then((res) => res.json())
-      .then((data) => setApiMessage(data.message))
-      .catch(() => setApiMessage('서버 연결 실패'));
-  }, []);
+
+
+useEffect(() => {
+  fetch(`${process.env.REACT_APP_API_URL}/api/test`)
+    .then(res => res.json())
+    .then(data => console.log("✅ 서버 응답:", data))
+    .catch(err => console.error("❌ 연결 실패:", err));
+}, []);
+
+
+
   const handleSignUpClick = () => {
     navigate('/signup')
   }
