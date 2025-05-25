@@ -6,7 +6,7 @@ function SignUp() {
   const navigate = useNavigate();
 
   const handleLoginClick = () => {
-        navigate('/');
+    navigate('/');
   };
 
   return (
@@ -15,7 +15,7 @@ function SignUp() {
         <form id="signUpForm">
             <label for="checkEmail">이메일</label>
             <input id="checkEmail" type="text" placeholder="이메일 입력"/>
-            <button id="checkOwnBtn">본인확인</button> <br/>
+            <button id="checkOwnBtn" type='button'>본인확인</button> <br/>
             <label for="makePw">비밀번호</label>
             <input id="makePw" type="password" placeholder="비밀번호 입력(특수문자 포함 8자 이상)"/>
             <label for="checkPw">비밀번호 확인</label>
