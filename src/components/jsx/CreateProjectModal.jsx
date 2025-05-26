@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import Modal from 'react-modal';
 import '../css/CreateProjectModal.css';
 import InviteModal from './InviteModal.jsx';
@@ -29,19 +29,21 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                     content: {
                         // 나중에 제대로 중앙 맞추기
                         width: '40%',
-                        height: '55%',
-                        left: '35%',
-                        top: '25%'
+                        height: '40%',
+                        left: '50%',
+                        top: '50%',
+                        transform: 'translate(-50%, -50%)',
+                        padding: '50px'
                     },
                     overlay: {
                         zIndex: 2000
                     }
                 }}
             >
-                <h2>프로젝트 생성</h2>
+                <h2 id='project-modalTitle'>프로젝트 생성</h2>
 
                 <form id='createProjectForm'>
-                    <input type='text' placeholder='프로젝트명'/>
+                    <input type='text' placeholder='프로젝트명' />
                     <input type='text' placeholder='키' />
                     <select id="project" value={selectedAccess} onChange={handleChange}>
                         <option value="" disabled hidden>액세스 수준 선택</option>
@@ -60,12 +62,12 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                 onRequestClose={() => setIsInviteModalOpen(false)}
             />
         </div>
-       
-            
-        
+
+
+
     )
-    
-  
+
+
 }
 
 export default CreateProjectModal;

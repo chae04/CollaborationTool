@@ -23,9 +23,9 @@ function Profile({name, email, IsProfileOpen, onRequestClose}) {
           }
         }}
       >
-        <h2>사용자 정보</h2>
-        <p>이름: {name}</p>
-        <p>이메일: {email}</p>
+        <h2 id='profile-modalTitle'>사용자 정보</h2>
+        <p id='profile-name'>이름: {name}</p>
+        <p id='profile-email'>이메일: {email}</p>
         <button onClick={onRequestClose}>닫기</button>
       </Modal>
     </div>

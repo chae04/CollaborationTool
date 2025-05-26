@@ -1,14 +1,8 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-button {
-    cursor: pointer;
-}
-
 #createProjectForm {
     display: flex;
     flex-direction: column;
+}
+
+#project-modalTitle {
+    margin-bottom: 40px;
 }

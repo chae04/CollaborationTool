@@ -28,9 +28,9 @@ function ManageProjectModal() {
                 style={{
                     content: {
                         width: '20%',
-                        height: '30%',
+                        height: '18%',
                         left: '27%',
-                        top: '19%'
+                        top: '13%'
                     },
                     overlay: {
                         zIndex: 2000

@@ -1,9 +1,11 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+#profile-modalTitle {
+    margin-bottom: 15px;
 }
 
-button {
-    cursor: pointer;
+#profile-name {
+    margin-bottom: 10px;
+}
+
+#profile-email {
+    margin-bottom: 10px;
 }

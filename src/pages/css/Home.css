@@ -1,13 +1,3 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-button {
-    cursor: pointer;
-}
-
 #layoutContainer {
     display: flex;
     flex-direction: column;
@@ -73,12 +63,7 @@ button {
     cursor: pointer;
 }
 
-#boardBtn:hover, #backLogBtn:hover, #listBtn:hover {
-    color: rgb(255, 128, 0);
-}
-
 #mainBody {
     height: 90%;
     width: auto;
 }
-

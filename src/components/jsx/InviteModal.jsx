@@ -18,15 +18,17 @@ function InviteModal({isOpen, onRequestClose}) {
                 content: {
                     // 나중에 제대로 중앙 맞추기
                     width: '40%',
-                    height: '55%',
-                    left: '35%',
-                    top: '25%'
+                    height: '40%',
+                    left: '50%',
+                    top: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    padding: '50px'
                 },
                 overlay: {
                     zIndex: 2000
                 }
             }}>
-            <h2>팀 초대</h2>
+            <h2 id='invite-modalTitle'>팀 초대</h2>
             <form>
                 <input type='text' placeholder='이메일 입력'></input>
                 <select value={selectedRole} onChange={(handleChange)}>
