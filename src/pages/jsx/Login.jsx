@@ -46,7 +46,7 @@ function Login() {
         navigate('/Home');
       }
       else {
-        console.log('로그인 실해: ', data);
+        console.log('로그인 실패: ', data);
         setApiMessage('로그인 실패');
       }
     }
