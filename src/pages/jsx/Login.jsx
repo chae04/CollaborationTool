@@ -6,8 +6,6 @@ function Login() {
   const navigate = useNavigate();
   const [apiMessage, setApiMessage] = useState('');  // 🔔 응답 메시지 상태
 
-
-
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_URL}/api/test`)
       .then(res => res.json())
@@ -15,16 +13,49 @@ function Login() {
       .catch(err => console.error("❌ 연결 실패:", err));
   }, []);
 
-
-
   const handleSignUpClick = () => {
     navigate('/signup')
   }
 
-  const handleLoginClick = () => {
+  const handleLoginClick = async (e) => {
+    e.preventDefault();
 
-    // 조건쓰기 - 아이디랑 비번 맞는지 확인한 다음 이동
-    navigate('/Home');
+    const userEmail = document.getElementById('userId').value;
+    const userPw = document.getElementById('userPw').value;
+
+    const loginData = {
+      email: userEmail,
+      password: userPw
+    };
+
+    // 벡엔드로 로그인 데이터 넘겨주기
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(loginData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        console.log('로그인 성공: ', data);
+        setApiMessage('로그인 성공');
+        navigate('/Home');
+      }
+      else {
+        console.log('로그인 실해: ', data);
+        setApiMessage('로그인 실패');
+      }
+    }
+    catch (err) {
+      console.error('에러: ', err);
+      setApiMessage('서버 오류로 로그인 실패');
+    }
+
+
   };
 
   return (
@@ -42,12 +73,7 @@ function Login() {
         <button id='login-signUpBtn' onClick={handleSignUpClick}>회원가입</button>
 
       </form>
-      {/* ✅ 응답 메시지 출력 위치 – form 바깥쪽에 추가 */}
-      {apiMessage && (
-        <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#555', textAlign: 'center' }}>
-          🔔      {apiMessage}
-        </p>
-      )}
+
     </div>
   );
 }
