@@ -4,7 +4,7 @@ import '../css/Login.css';
 
 function Login() {
   const navigate = useNavigate();
-  const [apiMessage, setApiMessage] = useState('');  // 🔔 응답 메시지 상태
+  const [apiMessage, setApiMessage] = useState('');
 
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_URL}/api/test`)
@@ -20,15 +20,14 @@ function Login() {
   const handleLoginClick = async (e) => {
     e.preventDefault();
 
-    const userEmail = document.getElementById('userId').value;
-    const userPw = document.getElementById('userPw').value;
+    const emailInput = document.getElementById('userId').value;
+    const pwInput = document.getElementById('userPw').value;
 
     const loginData = {
-      email: userEmail,
-      password: userPw
+      email: emailInput,
+      password: pwInput
     };
 
-    // 벡엔드로 로그인 데이터 넘겨주기
     try {
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/login`, {
         method: 'POST',
