@@ -1,9 +1,9 @@
 import React from "react";
 import '../css/ListComponent.css';
 
-function ListComponent({ key, card }) {
+function ListComponent({ componentId, card }) {
     return (
-        <div class="card">
+        <div className="card">
             <h4>{card.content}</h4>
             <p>여기에 설명</p>
         </div>
