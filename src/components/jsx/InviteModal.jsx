@@ -103,7 +103,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
                     <option value="viewer">조회자</option>
                 </select>
                 <button onClick={handleAddMember}>추가</button>
-                <button onClick={onRequestClose}>닫기</button>
+                <button onClick={handleCreateProject}>완료</button>
             </form>
         </Modal>
     )
