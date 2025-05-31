@@ -100,7 +100,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
                     <option value="" disabled hidden>역할</option>"
                     <option value="admin">관리자</option>
                     <option value="member">구성원</option>
-                    <option value="viewer">조회자</option>
+                    <option value="guest">조회자</option>
                 </select>
                 <button onClick={handleAddMember}>추가</button>
                 <button onClick={handleCreateProject}>완료</button>
