@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/Login.css';
+import GoogleAuthLogin from '../../components/jsx/GoogleAuthLogin.jsx';
 
 function Login() {
   const navigate = useNavigate();
@@ -68,7 +69,7 @@ function Login() {
 
         <button id='loginBtn' onClick={handleLoginClick}>로그인</button> <br />
         <hr />
-        <button id='socialBtn'>Google 로그인</button> <br />
+        <GoogleAuthLogin />
         <button id='login-signUpBtn' onClick={handleSignUpClick}>회원가입</button>
 
       </form>
