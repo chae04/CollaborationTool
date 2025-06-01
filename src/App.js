@@ -5,6 +5,7 @@ import './App.css';
 import Login from './pages/jsx/Login';
 import Home from './pages/jsx/Home';
 import SignUp from './pages/jsx/SignUp';
+import SignUpSuccess from "./pages/jsx/SignUpSuccess";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/Home" element={<Home />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/signupsuccess" element={<SignUpSuccess />} />
       </Routes>
     </BrowserRouter>
   );

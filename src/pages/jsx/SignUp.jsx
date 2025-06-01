@@ -31,7 +31,7 @@ function SignUp() {
       if (response.ok) {
         console.log('회원가입 성공: ', data);
         setApiMessage('회원가입 성공');
-        navigate('/');
+        navigate('/signupsuccess');
       }
       else {
         console.log('회원가입 실패: ', data);
