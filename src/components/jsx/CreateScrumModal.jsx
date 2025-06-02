@@ -2,7 +2,48 @@ import React from "react";
 import '../css/CreateScrumModal.css'
 import Modal from 'react-modal';
 
-function CreateScrumModal({ isOpen, onRequestClose }) {
+function CreateScrumModal({ isOpen, onRequestClose, status }) {
+
+    const handle = async (e) => {
+        e.preventDefault();
+
+        // 현재 로그인 한 사용자 아이디 가져와야 함
+        const curUserId = 'test';
+
+        const finalProjectData = {
+            name: projectData.name,
+            discription: projectData.discription,
+            ownerId: curUserId,
+            members: members,
+            access: projectData.access
+        };
+
+        try {
+            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/project`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(finalProjectData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                console.log('프로젝트 생성 성공: ', data);
+                setApiMessage('프로젝트 생성 성공');
+                navigate('/');
+            }
+            else {
+                console.log('프로젝트 생성 실패: ', data);
+                setApiMessage('프로젝트 생성 실패');
+            }
+        }
+        catch (err) {
+            console.error('에러: ', err);
+            setApiMessage('서버 오류로 프로젝트 생성 실패');
+        }
+    }
 
     return (
         <div>
@@ -22,14 +63,18 @@ function CreateScrumModal({ isOpen, onRequestClose }) {
                         zIndex: 2000
                     }
                 }}>
+                <h2>{status}</h2>
                 <form>
                     <input type="text" placeholder="스크럼 제목"></input>
                     <h4>설명</h4>
                     <input type="text" placeholder="설명 편집"></input>
-                    <h4>활동</h4>
-                    <input type="text" placeholder="글 추가"></input>
-                    <h4>세부사항</h4>
-                    <input type="text" placeholder="세부 사항"></input> <br/>
+                    <h4>마감기한</h4>
+                    <input type="text" placeholder="마감 기한"></input>
+                    <h4>담당자</h4>
+                    <input type="text" placeholder="담당자"></input> <br/>
+                    <h4>태그</h4>
+                    <input type="text" placeholder="태그"></input> <br/>
+
                     <button onClick={onRequestClose}>등록</button>
                 </form>
             </Modal>

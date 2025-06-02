@@ -30,6 +30,7 @@ function Column({title, cards}) {
             <CreateScrumModal
                 isOpen={isScrumModalOpen}
                 onRequestClose={() => setIsScrumModalOpen(false)}
+                status={title}
             />
         </div>
     )
