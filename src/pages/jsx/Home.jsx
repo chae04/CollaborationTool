@@ -14,8 +14,9 @@ function Home() {
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
 
-  useEffect(() => {
-    console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+  //서버 테스트용
+useEffect(() => {
+  console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
 
     const fetchProjects = async () => {
       try {
@@ -36,8 +37,8 @@ function Home() {
       }
     };
 
-    fetchProjects();
-  }, []);
+  fetchProjects();
+}, []);
 
 
   // 선택된 프로젝트의 상세내용 출력
