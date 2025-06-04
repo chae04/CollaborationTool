@@ -3,11 +3,8 @@ import Modal from 'react-modal';
 import '../css/ProfileModal.css';
 
 function Profile({name, email, IsProfileOpen, onRequestClose}) {
-  
   return (
     <div>
-      {/* <img id='profile' src={imageSrc} alt='프로필' onClick={() => setIsOpen(true)} /> */}
-
       <Modal
         isOpen={IsProfileOpen}
         onRequestClose={onRequestClose}

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {use, useState} from 'react';
 import '../css/TopBar.css';
 import Profile from './ProfileModal';
 import Notification from './NotificationModal';
@@ -9,6 +9,9 @@ import ProfileImg from '../../img/Profile.png';
 function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     const [IsProfileOpen, setIsProfileOpen] = useState(false);
     const [IsNotificationOpen, setIsNotificationOpen] = useState(false);
+    const [userInfo, setUserInfo] = useState('');
+
+    
 
     const openProfile = (e) => {
         setIsProfileOpen(true);
