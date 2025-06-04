@@ -14,31 +14,30 @@ function Home() {
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
 
-  //서버 테스트용
-useEffect(() => {
-  console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+  useEffect(() => {
+    console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
 
-  const fetchProjects = async () => {
-    try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/projects`);
-      if (!response.ok) throw new Error('서버 응답 실패');
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/getprojects`);
+        if (!response.ok) throw new Error('서버 응답 실패');
 
-      const data = await response.json();
-      setProjectData(data);
+        const data = await response.json();
+        setProjectData(data);
 
-      // 기본 선택 프로젝트 지정 (가장 첫 번째 걸로)
-      if (data.length > 0) {
-        setSelectedProject(data[0].name);  // 혹은 id 등 원하는 값
-        console.log(data);
+        // 초기 선택 프로젝트 지정 (가장 최근 걸로)
+        if (data.length > 0) {
+          setSelectedProject(data[0].name);
+          console.log(data);
+        }
       }
+      catch (error) {
+        console.error('프로젝트 불러오기 실패:', error);
+      }
+    };
 
-    } catch (error) {
-      console.error('프로젝트 불러오기 실패:', error);
-    }
-  };
-
-  fetchProjects();
-}, []);
+    fetchProjects();
+  }, []);
 
 
   // 선택된 프로젝트의 상세내용 출력
@@ -49,9 +48,9 @@ useEffect(() => {
 
   // selectedTab의 값에 따라 다른 정보를 보여줌
   const renderMainContent = () => {
-    if(!selectedProject) {return;}    // 프로젝트가 선택되지 않았을 때
-    
-    switch(selectedTab) {
+    if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
+
+    switch (selectedTab) {
       case 'board': return <Board />
       case 'backLog': return <h2>백로그 선택됨</h2>
       case 'list': return <h2>리스트 선택됨</h2>
@@ -62,27 +61,28 @@ useEffect(() => {
   return (
     <div id='layoutContainer'>
       {/* 상단바 */}
-      <div id='topBar'> 
-        <TopBar 
+      <div id='topBar'>
+        <TopBar
           isSidebarOpen={isSidebarOpen}
           setIsSidebarOpen={setIsSidebarOpen}
-        /> 
+          projectData={projectData}
+        />
       </div>
 
       {/* 본문 전체 */}
       <div id='bodyArea'>
-        <SideBar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} onProjectSelect={projectDetail}/>
+        <SideBar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} onProjectSelect={projectDetail} />
 
         {/* 메인 영역 */}
         <div id='mainArea'>
           {/* main의 header */}
-          <div id='mainHeader' className={isSidebarOpen ? 'mainShifted' : ''}>          
+          <div id='mainHeader' className={isSidebarOpen ? 'mainShifted' : ''}>
             <p>프로젝트</p>
             {selectedProject ? (
               <div>
                 <div id='projectHeader'>
                   <h2>{selectedProject}</h2>
-                  
+
                   {/* ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 관리자만 manageprojectmodal 볼 수 있도록 수정하기 */}
                   <ManageProjectModal />
                 </div>
@@ -108,9 +108,9 @@ useEffect(() => {
             ) : null}
           </div>
         </div>
-        
+
       </div>
-    
+
     </div>
   )
 }
