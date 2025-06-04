@@ -5,10 +5,10 @@ import InviteModal from './InviteModal.jsx';
 
 function CreateProjectModal({ isOpen, onRequestClose }) {
     const [projectName, setProjectName] = useState('');
-    const [projectDescription, setProjectDescription] = useState('');  // 변수명 수정
+    const [projectDescription, setProjectDescription] = useState(''); 
     const [projectAccess, setProjectAccess] = useState('');
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
-    const [projectData, setProjectData] = useState(null); // 새로 추가
+    const [projectData, setProjectData] = useState(null); 
 
     // 프로젝트명 입력 핸들러
     const handleProjectName = (e) => {
@@ -16,8 +16,8 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
     };
 
     // 프로젝트 설명
-    const handleProjectDescription = (e) => {  // 함수명 수정
-        setProjectDescription(e.target.value); // 변수명 수정
+    const handleProjectDescription = (e) => {  
+        setProjectDescription(e.target.value); 
     }
 
     // 공개/비공개 선택
@@ -29,14 +29,14 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
     const handleInvite = (e) => {
         e.preventDefault();
 
-        if (!projectName.trim() || !projectDescription.trim() || !projectAccess.trim()) { // 변수명 수정
+        if (!projectName.trim() || !projectDescription.trim() || !projectAccess.trim()) { 
             alert('모든 정보를 입력해주세요.');
             return;
         }
         
         // 입력 필드 초기화
         setProjectName('');
-        setProjectDescription('');  // 변수명 수정
+        setProjectDescription(''); 
         setProjectAccess('');
 
         // 모달 전환
@@ -87,7 +87,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                 onRequestClose={() => setIsInviteModalOpen(false)}
                 projectData = {{
                     name: projectName,
-                    description: projectDescription, // 변수명 수정
+                    description: projectDescription, 
                     access: projectAccess
                 }}
             />
