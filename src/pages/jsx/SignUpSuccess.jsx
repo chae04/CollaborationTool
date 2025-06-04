@@ -5,7 +5,7 @@ function SignUpSuccess() {
     const navigate = useNavigate();
 
     const moveLoginPage = () => {
-        navigate('/signup')
+        navigate('/')
     }
 
     return (

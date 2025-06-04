@@ -16,7 +16,8 @@ function Home() {
 
   //서버 테스트용
 useEffect(() => {
-  console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+ HEAD
+  console.log("API 주소:", process.env.REACT_APP_API_URL);
 
   const fetchProjects = async () => {
     try {
@@ -38,6 +39,9 @@ useEffect(() => {
   };
 
   fetchProjects();
+
+  console.log("API 주소:", process.env.REACT_APP_API_URL);
+dfa9d11 (회원가입 및 로그인)
 }, []);
 
 
