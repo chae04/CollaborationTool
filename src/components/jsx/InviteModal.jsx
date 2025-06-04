@@ -42,7 +42,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
 
         const finalProjectData = {
             name: projectData.name,
-            discription: projectData.discription,
+            description: projectData.description,
             ownerId: curUserId,
             members: members,
             access: projectData.access

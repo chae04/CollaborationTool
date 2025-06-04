@@ -5,7 +5,7 @@ import InviteModal from './InviteModal.jsx';
 
 function CreateProjectModal({ isOpen, onRequestClose }) {
     const [projectName, setProjectName] = useState('');
-    const [projectDiscription, setProjectDiscription] = useState('');
+    const [projectDescription, setProjectDescription] = useState('');
     const [projectAccess, setProjectAccess] = useState('');
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
@@ -15,8 +15,8 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
     }
 
     // 프로젝트 설명
-    const handleProjectDiscription = (e) => {
-        setProjectDiscription(e.target.value);
+    const handleProjectDescription = (e) => {
+        setProjectDescription(e.target.value);
     }
 
     // 액세스 수준
@@ -28,14 +28,14 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
     const handleInvite = (e) => {
         e.preventDefault();
 
-        if (!projectName.trim() || !projectDiscription.trim() || !projectAccess.trim()) {
+        if (!projectName.trim() || !projectDescription.trim() || !projectAccess.trim()) {
             alert('모든 정보를 입력해주세요.');
             return;
         }
         
         // 입력 필드 초기화
         setProjectName('');
-        setProjectDiscription('');
+        setProjectDescription('');
         setProjectAccess('');
 
         onRequestClose();
@@ -66,7 +66,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
 
                 <form id='createProjectForm'>
                     <input id='projectName' type='text' placeholder='프로젝트명' value={projectName} onChange={handleProjectName}/>
-                    <input id='projectDiscription' type='text' placeholder='프로젝트 설명' value={projectDiscription} onChange={handleProjectDiscription} />
+                    <input id='projectDescription' type='text' placeholder='프로젝트 설명' value={projectDescription} onChange={handleProjectDescription} />
                     <select id="projectAccess" value={projectAccess} onChange={handleAccessChange}>
                         <option value="" disabled hidden>액세스 수준 선택</option>
                         <option value="1">공개</option>
@@ -83,7 +83,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
                 onRequestClose={() => setIsInviteModalOpen(false)}
                 projectData = {{
                     name: projectName,
-                    discription: projectDiscription,
+                    description: projectDescription,
                     access: projectAccess
                 }}
             />

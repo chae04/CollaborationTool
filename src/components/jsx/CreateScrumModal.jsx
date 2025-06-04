@@ -1,8 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import '../css/CreateScrumModal.css'
 import Modal from 'react-modal';
+import { useNavigate } from 'react-router-dom';
 
 function CreateScrumModal({ isOpen, onRequestClose, status }) {
+
+    const [projectData, setProjectData] = useState({
+        name: '',
+        description: '',
+        access: '',
+    });
+
+    const [members, setMembers] = useState([]);  // 이건 추후 처리
+    const [apiMessage, setApiMessage] = useState('');
+    const navigate = useNavigate();
 
     const handle = async (e) => {
         e.preventDefault();
@@ -12,7 +23,7 @@ function CreateScrumModal({ isOpen, onRequestClose, status }) {
 
         const finalProjectData = {
             name: projectData.name,
-            discription: projectData.discription,
+            description: projectData.description,
             ownerId: curUserId,
             members: members,
             access: projectData.access
