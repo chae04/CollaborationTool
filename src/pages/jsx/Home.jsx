@@ -16,32 +16,7 @@ function Home() {
 
   //서버 테스트용
 useEffect(() => {
- HEAD
   console.log("API 주소:", process.env.REACT_APP_API_URL);
-
-  const fetchProjects = async () => {
-    try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/projects`);
-      if (!response.ok) throw new Error('서버 응답 실패');
-
-      const data = await response.json();
-      setProjectData(data);
-
-      // 기본 선택 프로젝트 지정 (가장 첫 번째 걸로)
-      if (data.length > 0) {
-        setSelectedProject(data[0].name);  // 혹은 id 등 원하는 값
-        console.log(data);
-      }
-
-    } catch (error) {
-      console.error('프로젝트 불러오기 실패:', error);
-    }
-  };
-
-  fetchProjects();
-
-  console.log("API 주소:", process.env.REACT_APP_API_URL);
-dfa9d11 (회원가입 및 로그인)
 }, []);
 
 
@@ -86,8 +61,6 @@ dfa9d11 (회원가입 및 로그인)
               <div>
                 <div id='projectHeader'>
                   <h2>{selectedProject}</h2>
-                  
-                  {/* ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 관리자만 manageprojectmodal 볼 수 있도록 수정하기 */}
                   <ManageProjectModal />
                 </div>
                 <div>
