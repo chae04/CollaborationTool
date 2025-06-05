@@ -5,7 +5,7 @@ import '../css/InviteModal.css';
 
 function AddMemberModal({ isOpen, onRequestClose, projectId }) {
     const navigate = useNavigate();
-    
+
     const [inviteEmail, setInviteEmail] = useState('');
     const [selectedRole, setSelectedRole] = useState('');
     const [members, setMembers] = useState([]); // 팀원은 배열로
@@ -25,13 +25,24 @@ function AddMemberModal({ isOpen, onRequestClose, projectId }) {
     const handleAddMember = (e) => {
         e.preventDefault();
 
-        // 여기서 입력검사하고
+        // 입력검사
+        if (!inviteEmail || !selectedRole) {
+            setApiMessage('이메일과 역할을 모두 입력하세요.');
+            return;
+        }
+        // 이메일 중복 검사
+        if (members.some(member => member.email === inviteEmail)) {
+            setApiMessage('이미 추가된 이메일입니다.');
+            return;
+        }
 
         setMembers([...members, { email: inviteEmail, role: selectedRole }]);
 
         // 입력필드 초기회
         setInviteEmail('');
         setSelectedRole('');
+        setApiMessage('');
+
     }
 
     const handleCreateProject = async (e) => {
@@ -58,11 +69,11 @@ function AddMemberModal({ isOpen, onRequestClose, projectId }) {
             if (response.ok) {
                 console.log('멤버 추가 성공: ', data);
                 setApiMessage('멤버 추가 성공');
-                navigate('/');
+                navigate(`/Home/${projectId}`);
             }
             else {
                 console.log('멤버 추가 실패: ', data);
-                setApiMessage('멤버 추가 실패');
+                setApiMessage(data.message, '멤버 추가 실패');
             }
         }
         catch (err) {
@@ -91,7 +102,7 @@ function AddMemberModal({ isOpen, onRequestClose, projectId }) {
             }}>
             <h2 id='invite-modalTitle'>팀 초대</h2>
             <form>
-                <input type='text' placeholder='이메일 입력' value={inviteEmail} onChange={handleInviteEmail}></input>
+                <input type='email' placeholder='이메일 입력' value={inviteEmail} onChange={handleInviteEmail}></input>
                 <select value={selectedRole} onChange={(handleRole)}>
                     <option value="" disabled hidden>역할</option>
                     <option value="admin">관리자</option>
