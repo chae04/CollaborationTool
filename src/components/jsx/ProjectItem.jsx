@@ -1,10 +1,10 @@
 import React from 'react';
 import '../css/ProjectItem.css';
 
-function ProjectItem({name, onProjectSelect}) {
+function ProjectItem({name, onClick}) {
     return (
         <div>
-            <div className='projectItem' onClick={() => onProjectSelect(name)}>
+            <div className='projectItem' onClick={onClick}>
                 {name}
             </div>
         </div>

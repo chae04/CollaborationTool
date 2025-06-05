@@ -4,7 +4,7 @@ import manageProjectImg from '../../img/manageProject.png';
 import Modal from 'react-modal';
 import AddMemberModal from './AddMemberModal.jsx';
 
-function ManageProjectModal() {
+function ManageProjectModal(projectId) {
     const [isManageProjectOpen, setIsManageProjectOpen] = useState(false); // 프로젝트 관리 모달 열렸는지 확인
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
@@ -47,6 +47,7 @@ function ManageProjectModal() {
             <AddMemberModal
                 isOpen={isInviteModalOpen}
                 onRequestClose={() => setIsInviteModalOpen(false)}
+                projectId={projectId}
             />
         </div>
     )

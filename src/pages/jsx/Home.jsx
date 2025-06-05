@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import SideBar from '../../components/jsx/SideBar';
 import TopBar from '../../components/jsx/TopBar';
 import ManageProjectModal from '../../components/jsx/ManageProjectModal';
@@ -13,14 +13,17 @@ function Home() {
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
+  const { projectId } = useParams();
+  const navigate = useNavigate();
 
-  //서버 테스트용
-useEffect(() => {
-  console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+
+  //프로젝트 목록 가져오기
+  useEffect(() => {
+    console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
 
     const fetchProjects = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/getprojects`);
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`);
         if (!response.ok) throw new Error('서버 응답 실패');
 
         const data = await response.json();
@@ -28,8 +31,13 @@ useEffect(() => {
 
         // 초기 선택 프로젝트 지정 (가장 최근 걸로)
         if (data.length > 0) {
-          setSelectedProject(data[0].name);
-          console.log(data);
+          const foundProject = data.find(p => String(p.id) === String(projectId));
+          if (foundProject) {
+            setSelectedProject(foundProject);
+          }
+          else {
+            setSelectedProject(data[0]);
+          }
         }
       }
       catch (error) {
@@ -37,14 +45,15 @@ useEffect(() => {
       }
     };
 
-  fetchProjects();
-}, []);
+    fetchProjects();
+  }, [projectId]);
 
 
   // 선택된 프로젝트의 상세내용 출력
-  const projectDetail = (name) => {
-    console.log("선택된 프로젝트:", name); //test용 삭제할거
-    setSelectedProject(name);
+  const projectDetail = (project) => {
+    console.log("선택된 프로젝트:", project.name);
+    setSelectedProject(project);
+    navigate(`/Home/${project.id}`);
   }
 
   // selectedTab의 값에 따라 다른 정보를 보여줌
@@ -72,7 +81,12 @@ useEffect(() => {
 
       {/* 본문 전체 */}
       <div id='bodyArea'>
-        <SideBar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} onProjectSelect={projectDetail} />
+        <SideBar
+          isOpen={isSidebarOpen}
+          setIsOpen={setIsSidebarOpen}
+          onProjectSelect={projectDetail}
+          projectData={projectData}
+        />
 
         {/* 메인 영역 */}
         <div id='mainArea'>
@@ -82,10 +96,10 @@ useEffect(() => {
             {selectedProject ? (
               <div>
                 <div id='projectHeader'>
-                  <h2>{selectedProject}</h2>
+                  <h2>{selectedProject.name}</h2>
 
                   {/* ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 관리자만 manageprojectmodal 볼 수 있도록 수정하기 */}
-                  <ManageProjectModal />
+                  <ManageProjectModal projectId={selectedProject.id} />
                 </div>
                 <div>
                   <button id='boardBtn' onClick={() => setSelectedTab('board')}>보드</button>

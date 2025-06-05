@@ -13,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/Home" element={<Home />} />
+        <Route path="/Home/:projectId" element={<Home />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/signupsuccess" element={<SignUpSuccess />} />
       </Routes>

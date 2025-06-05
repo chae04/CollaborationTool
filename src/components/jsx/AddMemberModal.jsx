@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Modal from 'react-modal';
 import '../css/InviteModal.css';
 
-function AddMemberModal({ isOpen, onRequestClose }) {
+function AddMemberModal({ isOpen, onRequestClose, projectId }) {
     const navigate = useNavigate();
     
     const [inviteEmail, setInviteEmail] = useState('');
@@ -45,8 +45,8 @@ function AddMemberModal({ isOpen, onRequestClose }) {
         };
 
         try {
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/addmember`, {
-                method: 'POST',
+            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/addmember`, {
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -98,8 +98,8 @@ function AddMemberModal({ isOpen, onRequestClose }) {
                     <option value="member">구성원</option>
                     <option value="guest">조회자</option>
                 </select>
-                <button onClick={handleAddMember}>추가</button>
-                <button onClick={handleCreateProject}>완료</button>
+                <button type='button' onClick={handleAddMember}>추가</button>
+                <button type='submit' onClick={handleCreateProject}>완료</button>
             </form>
         </Modal>
     )
