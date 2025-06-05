@@ -27,7 +27,7 @@ function AddMemberModal({ isOpen, onRequestClose, projectId }) {
             if (!isOpen) return; // 모달이 안 열렸으면 리턴
 
             try {
-                const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/members`);
+                const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/getmembers`);
                 const data = await response.json();
 
                 if (response.ok) {
