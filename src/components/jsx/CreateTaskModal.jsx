@@ -1,143 +1,131 @@
 import React, { useState } from "react";
-import '../css/CreateTaskModal.css'
-import Modal from 'react-modal';
-import { useNavigate } from 'react-router-dom';
+import Modal from "react-modal";
 
-function CreateTaskModal({ isOpen, onRequestClose, status }) {
+function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }) {
+  const [formData, setFormData] = useState({
+    title: "",
+    assignee_email: "",
+    status: "",
+    description: "",
+    access: "",
+    deadline: "",
+    tag: "",
+  });
 
-    const [taskData, setTaskData] = useState({
-        project_id: '',
-        title: '',
-        assignee_email: '',
-        status: '',
-        description: '',
-        access: '',
-        deadline: '',
-        tag: ''
+  const [file, setFile] = useState(null); // 첨부 파일 상태
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const form = new FormData();
+    Object.entries(formData).forEach(([key, value]) => {
+      form.append(key, value);
     });
-
-    const [apiMessage, setApiMessage] = useState('');
-    const navigate = useNavigate();
-
-    const handle = async (e) => {
-        e.preventDefault();
-
-        // ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 현재 로그인 한 사용자 이메일 가져와야 함
-        const curUserEmail = 'test';
-        // ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 현재 클릭된 프로젝트 아이디 가져오기
-        const curProjectId = 1;
-
-        const newTaskData = {
-            ...taskData,
-            project_id: curProjectId,
-            title: taskData.title,
-            assignee_email: taskData.assignee_email,
-            status: status,
-            description: taskData.description,
-            access: taskData.access,
-            deadline: taskData.deadline,
-            tag: taskData.tag
-        };
-
-        try {
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${curProjectId}/task`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(newTaskData),
-            });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                console.log('프로젝트 생성 성공: ', data);
-                setApiMessage('프로젝트 생성 성공');
-                navigate('/');
-            }
-            else {
-                console.log('프로젝트 생성 실패: ', data);
-                setApiMessage('프로젝트 생성 실패');
-            }
-        }
-        catch (err) {
-            console.error('에러: ', err);
-            setApiMessage('서버 오류로 프로젝트 생성 실패');
-        }
+    if (file) {
+      form.append("file", file);
     }
 
-    return (
-        <div>
-            <Modal
-                isOpen={isOpen}
-                onRequestClose={onRequestClose}
-                contentLabel='스크럼 제목'
-                style={{
-                    content: {
-                        // 나중에 제대로 중앙 맞추기
-                        width: '40%',
-                        height: '55%',
-                        left: '35%',
-                        top: '25%'
-                    },
-                    overlay: {
-                        zIndex: 2000
-                    }
-                }}>
-                <h2>{status}</h2>
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/task`, {
+        method: "POST",
+        body: form,
+      });
 
+      const data = await response.json();
 
-                <form onSubmit={handle} id="taskForm">
-                    <input
-                        type="text"
-                        name="title"
-                        placeholder="스크럼 제목"
-                        value={taskData.title}
-                        onChange={(e) => setTaskData({ ...taskData, title: e.target.value })}
-                    />
+      if (response.ok) {
+        alert("업무 생성 성공!");
+        onCreateSuccess(data);
+        onRequestClose();
+        setFormData({
+          title: "",
+          assignee_email: "",
+          status: "",
+          description: "",
+          access: "",
+          deadline: "",
+          tag: "",
+        });
+        setFile(null); // 파일 초기화
+      } else {
+        alert(data.error || "업무 생성 실패");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("서버 오류 발생");
+    }
+  };
 
-                    <h4>설명</h4>
-                    <input
-                        type="text"
-                        name="description"
-                        placeholder="설명 편집"
-                        value={taskData.description}
-                        onChange={(e) => setTaskData({ ...taskData, description: e.target.value })}
-                    />
+  return (
+    <Modal
+      isOpen={isOpen}
+      onRequestClose={onRequestClose}
+      contentLabel="업무 생성"
+      style={{
+        content: {
+          width: "40%",
+          height: "65%",
+          left: "30%",
+          top: "20%",
+        },
+        overlay: { zIndex: 2000 },
+      }}
+    >
+      <h2>업무 생성</h2>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="스크럼 제목"
+          value={formData.title}
+          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+        />
 
-                    <h4>마감기한</h4>
-                    <input
-                        type="text"
-                        name="deadline"
-                        placeholder="마감 기한"
-                        value={taskData.deadline}
-                        onChange={(e) => setTaskData({ ...taskData, deadline: e.target.value })}
-                    />
+        <h4>설명</h4>
+        <input
+          type="text"
+          placeholder="설명 입력"
+          value={formData.description}
+          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+        />
 
-                    <h4>담당자</h4>
-                    <input
-                        type="text"
-                        name="assignee_email"
-                        placeholder="담당자"
-                        value={taskData.assignee_email}
-                        onChange={(e) => setTaskData({ ...taskData, assignee_email: e.target.value })}
-                    />
+        <h4>마감기한</h4>
+        <input
+          type="date"
+          value={formData.deadline}
+          onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+        />
 
-                    <h4>태그</h4>
-                    <input
-                        type="text"
-                        name="tag"
-                        placeholder="태그"
-                        value={taskData.tag}
-                        onChange={(e) => setTaskData({ ...taskData, tag: e.target.value })}
-                    />
+        <h4>담당자</h4>
+        <select
+          value={formData.assignee_email}
+          onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
+        >
+          <option value="">담당자 선택</option>
+          {users.map((user) => (
+            <option key={user.email} value={user.email}>
+              {user.name} ({user.email})
+            </option>
+          ))}
+        </select>
 
-                    <button type="submit">등록</button>
-                </form>
+        <h4>태그</h4>
+        <input
+          type="text"
+          placeholder="태그 입력"
+          value={formData.tag}
+          onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
+        />
 
-            </Modal>
-        </div>
-    )
+        <h4>파일 첨부</h4>
+        <input
+          type="file"
+          onChange={(e) => setFile(e.target.files[0])}
+        />
+
+        <button type="submit">생성 완료</button>
+      </form>
+    </Modal>
+  );
 }
 
 export default CreateTaskModal;

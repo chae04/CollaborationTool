@@ -1,17 +1,25 @@
-import React, { useState }  from "react";
+import React, { useState } from "react";
 import '../css/Column.css';
-import Listcomponent from '../jsx/ListComponent.jsx';
+import ListComponent from '../jsx/ListComponent.jsx';
 import addImg from '../../img/add.png';
 import CreateTaskModal from "./CreateTaskModal.jsx";
+import UpdateTaskModal from "./UpdateTaskModal.jsx";
 
-function Column({title, cards}) {
+function Column({ title, cards }) {
     const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
+    const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+    const [selectedCard, setSelectedCard] = useState(null);
 
-    // 프로젝트 생성 모달 닫고, 팀원 초대 모달 열기
+    // '이슈 만들기' 클릭
     const handleTask = (e) => {
         e.preventDefault();
-        // onRequestClose();
         setIsTaskModalOpen(true);
+    };
+
+    // 이슈 클릭하면 update 모달 열기
+    const handleCardClick = (card) => {
+        setSelectedCard(card);
+        setIsUpdateModalOpen(true);
     };
 
     return (
@@ -19,21 +27,30 @@ function Column({title, cards}) {
             <h4>{title}</h4>
             <hr />
             {cards.map(card => (
-                <Listcomponent key={card.id} componentId={card.id} card={card} />
+                <div key={card.id} onClick={() => handleCardClick(card)}>
+                    <ListComponent componentId={card.id} card={card} />
+                </div>
             ))}
             <div id="addIssue">
-                <img src={addImg} id="addBtn" onClick={handleTask} alt="이슈 추가 버튼 이미지"></img>
+                <img src={addImg} id="addBtn" onClick={handleTask} alt="이슈 추가 버튼 이미지" />
                 <p>이슈 만들기</p>
             </div>
-            
-            {/* 스크럼 생성 모달 */}
+
+            {/* 생성 모달 */}
             <CreateTaskModal
                 isOpen={isTaskModalOpen}
                 onRequestClose={() => setIsTaskModalOpen(false)}
                 status={title}
             />
+
+            {/* 수정 모달 */}
+            <UpdateTaskModal
+                isOpen={isUpdateModalOpen}
+                onRequestClose={() => setIsUpdateModalOpen(false)}
+                card={selectedCard}
+            />
         </div>
-    )
+    );
 }
 
 export default Column;

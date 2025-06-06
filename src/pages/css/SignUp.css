@@ -16,7 +16,7 @@
     justify-content: center;
 }
 
-#email, #pw, #checkPw{
+#email, #pw, #checkPw, #name{
     width: 50%;
     height: 40px;
     padding: 2%;
