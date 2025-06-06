@@ -6,6 +6,37 @@ function SignUp() {
   const navigate = useNavigate();
   const [apiMessage, setApiMessage] = useState('');
 
+  // 이메일 인증 버튼 클릭
+  const handleCheckNum = async () => {
+    const email = document.getElementById('email').value;
+    const authNum = document.getElementById('emailCheck').value;
+
+    if (!email || !authNum) {
+      alert('이메일과 인증번호를 모두 입력하세요.');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/checknumber`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, authNum }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.valid) {
+        alert('인증 성공!');
+        // 인증 완료 표시하거나 다음 단계 진행
+      } else {
+        alert('인증번호가 틀렸어요.');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('서버 오류로 인증 실패');
+    }
+  };
+
   // 회원가입 버튼 클릭
   const handleSignUpClick = async (e) => {
     e.preventDefault();
@@ -71,11 +102,23 @@ function SignUp() {
 
   return (
     <div id="signUpBox">
-      <h2>회원가입</h2>
+      <h2 id='titleSignUp'>회원가입</h2>
       <form id="signUpForm">
         <label htmlFor="email">이메일</label>
-        <input id="email" type="text" placeholder="이메일 입력" />
-        <button id="checkEmailBtn" type="button" onClick={handleCheckEmail}>본인확인</button> <br />
+        <div className="emailCheckContainer">
+          <input id="email" type="text" placeholder="이메일 입력" />
+          <button id="checkEmailBtn" type="button" onClick={handleCheckEmail}>메일 전송</button> <br />
+        </div>
+
+        <label htmlFor="emailCheck">이메일 본인 확인</label>
+        <div className='emailCheckContainer'>
+          <input id='emailCheck' type='text' maxLength={4} placeholder='4자리 숫자 입력'
+            onInput={e => {
+              e.target.value = e.target.value.replace(/[^0-9]/g, ''); // 숫자만
+            }} />
+          <button id='checkNumBtn' type='button' onClick={handleCheckNum}>확인</button>
+        </div>
+
 
         <label htmlFor="pw">비밀번호</label>
         <input id="pw" type="password" placeholder="비밀번호 입력(특수문자 포함 8자 이상)" />

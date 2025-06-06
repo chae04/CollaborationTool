@@ -1,7 +1,7 @@
 #signUpBox {
     border: 2px solid #C2C2C2;
     border-radius: 1rem;
-    height: 70%;
+    height: 700px;
     width: 40%;
     max-width: 100vw; 
 
@@ -16,19 +16,49 @@
     justify-content: center;
 }
 
-#email, #pw, #checkPw, #name{
-    width: 50%;
+#titleSignUp {
+    margin-top: 30px;
+}
+
+#checkEmailBtn {
     height: 40px;
+    width: 70px;
     padding: 2%;
     margin-bottom: 3%;
     border: 1px solid #C2C2C2;
     border-radius: 7px;
 }
 
-#checkEmailBtn {
+.emailCheckContainer {
+    display: flex;
+    width: 50%;
+    align-items: center; /* 수직 가운데 정렬 */
+    justify-content: space-between;
+}
+
+#checkNumBtn {
+    height: 40px;
+    width: 50px;
+    padding: 2%;
+    margin-bottom: 3%;
+    border: 1px solid #C2C2C2;
+    border-radius: 7px;
+}
+
+#email, #emailCheck {
+    flex: 1;
+    height: 40px;
+    padding: 2%;
+    margin-bottom: 3%;
+    margin-right: 5px;
+    border: 1px solid #C2C2C2;
+    border-radius: 7px;
+}
+#pw, #checkPw, #name{
     width: 50%;
     height: 40px;
-    background-color: #feefc5;
+    padding: 2%;
+    margin-bottom: 3%;
     border: 1px solid #C2C2C2;
     border-radius: 7px;
 }
@@ -44,9 +74,12 @@
 #signUpForm {
     display: flex;
     width: 100%;
-    height: 75%;
+    height: 1000px;
     flex-direction: column;
     align-items: center;
     justify-content: center; 
 }
 
+#signUpBtn:hover, #checkNumBtn:hover, #checkEmailBtn:hover {
+    color: white;
+}
