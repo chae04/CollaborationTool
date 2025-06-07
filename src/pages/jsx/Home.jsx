@@ -3,7 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import SideBar from '../../components/jsx/SideBar';
 import TopBar from '../../components/jsx/TopBar';
 import ManageProjectModal from '../../components/jsx/ManageProjectModal';
-import Board from '../../components/jsx/Board';
+import TodoList from '../../components/jsx/TodoList.jsx';
+import InProgressList from '../../components/jsx/InProgressList.jsx';
+import DoneList from '../../components/jsx/DoneList.jsx';
 
 import manageProjecImg from '../../img/manageProject.png';
 import '../css/Home.css';
@@ -61,9 +63,9 @@ function Home() {
     if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
 
     switch (selectedTab) {
-      case 'board': return <Board />
-      case 'backLog': return <h2>백로그 선택됨</h2>
-      case 'list': return <h2>리스트 선택됨</h2>
+      case 'todo': return <TodoList />
+      case 'inProgress': return <InProgressList />
+      case 'done': return <DoneList />
       default: return <div>선택된 탭이 없습니다.</div>
     }
   }
@@ -102,9 +104,9 @@ function Home() {
                   <ManageProjectModal projectId={selectedProject.id} />
                 </div>
                 <div>
-                  <button id='boardBtn' onClick={() => setSelectedTab('board')}>보드</button>
-                  <button id='backLogBtn' onClick={() => setSelectedTab('backLog')}>백로그</button>
-                  <button id='listBtn' onClick={() => setSelectedTab('list')}>목록</button>
+                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''}  onClick={() => setSelectedTab('todo')}>할 일</button>
+                  <button id='inProgressBtn' className={selectedTab === 'inProgress' ? 'selected' : ''} onClick={() => setSelectedTab('inProgress')}>진행 중</button>
+                  <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
                 </div>
 
               </div>

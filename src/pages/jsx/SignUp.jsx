@@ -131,6 +131,7 @@ function SignUp() {
 
         <hr />
         <button id="signUpBtn" onClick={handleSignUpClick}>회원가입</button> <br />
+        <button id="back" onClick={() => navigate('/')}>돌아가기</button> <br />
       </form>
 
       {apiMessage && <p>{apiMessage}</p>}

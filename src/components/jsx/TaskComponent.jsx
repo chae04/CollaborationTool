@@ -1,7 +1,7 @@
 import React from "react";
-import '../css/ListComponent.css';
+import '../css/TaskComponent.css';
 
-function ListComponent({ componentId, card }) {
+function TaskComponent({ componentId, card }) {
     return (
         <div className="card">
             <h4>{card.content}</h4>
@@ -10,4 +10,4 @@ function ListComponent({ componentId, card }) {
     )
 }
 
-export default ListComponent;
+export default TaskComponent;

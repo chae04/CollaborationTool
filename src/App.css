@@ -15,6 +15,7 @@ button {
 }
 
 button:hover {
+    color: white;
     background-color: #ffcd4a;
 }
 

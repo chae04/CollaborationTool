@@ -51,7 +51,7 @@
     align-items: center;
 }
 
-#boardBtn, #backLogBtn, #listBtn {
+#todoBtn, #inProgressBtn, #doneBtn {
     width: 100px;
     height: 30px;
     padding: 10px;
@@ -63,7 +63,16 @@
     cursor: pointer;
 }
 
+#todoBtn:hover, #inProgressBtn:hover, #doneBtn:hover {
+    color: #ffb700;
+}
+
 #mainBody {
     height: 90%;
     width: auto;
+}
+
+button.selected {
+  color: #ffb700;
+  font-size: 1.05em;
 }

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import '../css/Column.css';
-import ListComponent from '../jsx/ListComponent.jsx';
+import TaskComponent from './TaskComponent.jsx';
 import addImg from '../../img/add.png';
 import CreateTaskModal from "./CreateTaskModal.jsx";
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
@@ -24,11 +24,10 @@ function Column({ title, cards }) {
 
     return (
         <div className="col">
-            <h4>{title}</h4>
             <hr />
             {cards.map(card => (
                 <div key={card.id} onClick={() => handleCardClick(card)}>
-                    <ListComponent componentId={card.id} card={card} />
+                    <TaskComponent componentId={card.id} card={card} />
                 </div>
             ))}
             <div id="addIssue">
