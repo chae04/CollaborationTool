@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import SideBar from '../../components/jsx/SideBar';
+import TopBar from '../../components/jsx/TopBar';
 import ManageProjectModal from '../../components/jsx/ManageProjectModal';
-import Board from '../../components/jsx/Board';
+import TodoList from '../../components/jsx/TodoList.jsx';
+import InProgressList from '../../components/jsx/InProgressList.jsx';
+import DoneList from '../../components/jsx/DoneList.jsx';
 
-import manageProjecImg from '../../img/manageProject.png';
 import '../css/Home.css';
 
 function Home() {
@@ -12,27 +14,57 @@ function Home() {
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
+  const { projectId } = useParams();
+  const navigate = useNavigate();
 
-  //서버 테스트용
-useEffect(() => {
-  console.log("API 주소:", process.env.REACT_APP_API_URL);
-}, []);
+
+  //프로젝트 목록 가져오기
+  useEffect(() => {
+    console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`);
+        if (!response.ok) throw new Error('서버 응답 실패');
+
+        const data = await response.json();
+        setProjectData(data);
+
+        // 초기 선택 프로젝트 지정 (가장 최근 걸로)
+        if (data.length > 0) {
+          const foundProject = data.find(p => String(p.id) === String(projectId));
+          if (foundProject) {
+            setSelectedProject(foundProject);
+          }
+          else {
+            setSelectedProject(data[0]);
+          }
+        }
+      }
+      catch (error) {
+        console.error('프로젝트 불러오기 실패:', error);
+      }
+    };
+
+    fetchProjects();
+  }, [projectId]);
 
 
   // 선택된 프로젝트의 상세내용 출력
-  const projectDetail = (name) => {
-    console.log("선택된 프로젝트:", name); //test용 삭제할거
-    setSelectedProject(name);
+  const projectDetail = (project) => {
+    console.log("선택된 프로젝트:", project.name);
+    setSelectedProject(project);
+    navigate(`/Home/${project.id}`);
   }
 
   // selectedTab의 값에 따라 다른 정보를 보여줌
   const renderMainContent = () => {
-    if(!selectedProject) {return;}    // 프로젝트가 선택되지 않았을 때
-    
-    switch(selectedTab) {
-      case 'board': return <Board />
-      case 'backLog': return <h2>백로그 선택됨</h2>
-      case 'list': return <h2>리스트 선택됨</h2>
+    if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
+
+    switch (selectedTab) {
+      case 'todo': return <TodoList />
+      case 'inProgress': return <InProgressList />
+      case 'done': return <DoneList />
       default: return <div>선택된 탭이 없습니다.</div>
     }
   }
@@ -40,48 +72,63 @@ useEffect(() => {
   return (
     <div id='layoutContainer'>
       {/* 상단바 */}
-      <div id='topBar'> 
-        <TopBar 
+      <div id='topBar'>
+        <TopBar
           isSidebarOpen={isSidebarOpen}
           setIsSidebarOpen={setIsSidebarOpen}
-        /> 
+          projectData={projectData}
+        />
       </div>
 
       {/* 본문 전체 */}
       <div id='bodyArea'>
-        <SideBar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} onProjectSelect={projectDetail}/>
+        <SideBar
+          isOpen={isSidebarOpen}
+          setIsOpen={setIsSidebarOpen}
+          onProjectSelect={projectDetail}
+          projectData={projectData}
+        />
 
         {/* 메인 영역 */}
         <div id='mainArea'>
           {/* main의 header */}
-          <div id='mainHeader' className={isSidebarOpen ? 'mainShifted' : ''}>          
+          <div id='mainHeader' className={isSidebarOpen ? 'mainShifted' : ''}>
             <p>프로젝트</p>
             {selectedProject ? (
               <div>
                 <div id='projectHeader'>
-                  <h2>{selectedProject}</h2>
-                  <ManageProjectModal />
+                  <h2>{selectedProject.name}</h2>
+
+                  {/* ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 관리자만 manageprojectmodal 볼 수 있도록 수정하기 */}
+                  <ManageProjectModal projectId={selectedProject.id} />
                 </div>
                 <div>
-                  <button id='boardBtn' onClick={() => setSelectedTab('board')}>보드</button>
-                  <button id='backLogBtn' onClick={() => setSelectedTab('backLog')}>백로그</button>
-                  <button id='listBtn' onClick={() => setSelectedTab('list')}>목록</button>
+                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''}  onClick={() => setSelectedTab('todo')}>할 일</button>
+                  <button id='inProgressBtn' className={selectedTab === 'inProgress' ? 'selected' : ''} onClick={() => setSelectedTab('inProgress')}>진행 중</button>
+                  <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
                 </div>
-              </>
+
+              </div>
             ) : (
+              // 사용자가 아직 프로젝트 선택하기 전, 리스트 가장 상단에 있는 프로젝트 상세내용 띄워주도록 수정하기
               <h2>프로젝트를 선택해주세요.</h2>
             )}
           </div>
-
-          <div id="mainBody" className={isSidebarOpen ? 'mainShifted' : ''}>
-            {renderMainContent()}
+          {/* main의 Body */}
+          <div id='mainBody' className={isSidebarOpen ? 'mainShifted' : ''}>
+            {selectedProject ? (
+              <div>
+                {/* 여기에 프로젝트 상세 내역 출력할 예정 */}
+                {renderMainContent()}
+              </div>
+            ) : null}
           </div>
         </div>
-        
+
       </div>
-    
+
     </div>
-  );
+  )
 }
 
 export default Home;
