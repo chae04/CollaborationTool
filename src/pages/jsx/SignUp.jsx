@@ -5,6 +5,9 @@ import '../css/SignUp.css';
 function SignUp() {
   const navigate = useNavigate();
   const [apiMessage, setApiMessage] = useState('');
+  const [password, setPassword] = useState('');
+  const [checkPassword, setCheckPassword] = useState('');
+  const [pwMatchMessage, setPwMatchMessage] = useState('비밀번호 불일치');
 
   // 이메일 인증 버튼 클릭
   const handleCheckNum = async () => {
@@ -44,6 +47,12 @@ function SignUp() {
     const emailInput = document.getElementById('email').value;
     const pwInput = document.getElementById('pw').value;
     const nameInput = document.getElementById('name').value;
+    const pwCheckInput = document.getElementById('checkPw').value;
+
+    if (pwInput !== pwCheckInput) {
+      alert('비밀번호가 일치하지 않습니다.');
+      return;
+    }
 
     const signUpData = {
       email: emailInput,
@@ -105,13 +114,13 @@ function SignUp() {
       <h2 id='titleSignUp'>회원가입</h2>
       <form id="signUpForm">
         <label htmlFor="email">이메일</label>
-        <div className="emailCheckContainer">
+        <div className="InputContainer">
           <input id="email" type="text" placeholder="이메일 입력" />
-          <button id="checkEmailBtn" type="button" onClick={handleCheckEmail}>메일 전송</button> <br />
+          <button id="checkEmailBtn" type="button" onClick={handleCheckEmail}>인증번호 요청</button> <br />
         </div>
 
         <label htmlFor="emailCheck">이메일 본인 확인</label>
-        <div className='emailCheckContainer'>
+        <div className='InputContainer'>
           <input id='emailCheck' type='text' maxLength={4} placeholder='4자리 숫자 입력'
             onInput={e => {
               e.target.value = e.target.value.replace(/[^0-9]/g, ''); // 숫자만
@@ -121,10 +130,35 @@ function SignUp() {
 
 
         <label htmlFor="pw">비밀번호</label>
-        <input id="pw" type="password" placeholder="비밀번호 입력(특수문자 포함 8자 이상)" />
+        <input
+          id="pw"
+          type="password"
+          placeholder="비밀번호 입력"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            const checkVal = document.getElementById('checkPw').value;
+            setPwMatchMessage(e.target.value && checkVal && e.target.value === checkVal ? '비밀번호 일치' : '비밀번호 불일치');
+          }}
+        />
 
-        <label htmlFor="checkPw">비밀번호 확인</label>
-        <input id="checkPw" type="password" placeholder="비밀번호 재입력" />
+        <div className="inline">
+          <label id='pwLabel' htmlFor="pw">비밀번호 확인</label>
+          <p className={pwMatchMessage === '비밀번호 일치' ? 'match' : 'not-match'}>
+            {pwMatchMessage}
+          </p>
+        </div>
+        <input
+          id="checkPw"
+          type="password"
+          placeholder="비밀번호 재입력"
+          value={checkPassword}
+          onChange={(e) => {
+            setCheckPassword(e.target.value);
+            setPwMatchMessage(password && e.target.value && password === e.target.value ? '비밀번호 일치' : '비밀번호 불일치');
+          }}
+        />
+
 
         <label htmlFor="name">이름</label>
         <input id="name" type="text" placeholder="이름 입력" />

@@ -13,7 +13,7 @@ function Home() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true); // 사이드바 열렸는지 확인
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
-  const [selectedTab, setSelectedTab] = useState('board');  // 보드, 백로그, 목록 선택
+  const [selectedTab, setSelectedTab] = useState('todo');
   const { projectId } = useParams();
   const navigate = useNavigate();
 
