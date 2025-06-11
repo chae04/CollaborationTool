@@ -64,6 +64,9 @@ function Login() {
         // 토큰 저장
         localStorage.setItem('token', data.token);
 
+        // 로그인 한 사용자 정보 저장해두기
+        localStorage.setItem('user_info', JSON.stringify(data.user));
+
         // 홈 페이지 이동
         navigate('/Home');
       } else {
@@ -85,7 +88,7 @@ function Login() {
         <input id="userId" type="text" placeholder="아이디 입력" />
         <label htmlFor="userPw">비밀번호</label>
         <input id="userPw" type="password" placeholder="비밀번호 입력" />
-        
+
         <button id="loginBtn" onClick={handleLoginClick}>로그인</button>
         <hr />
         <GoogleAuthLogin />

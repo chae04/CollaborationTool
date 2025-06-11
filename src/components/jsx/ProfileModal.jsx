@@ -3,6 +3,7 @@ import Modal from 'react-modal';
 import '../css/ProfileModal.css';
 
 function ProfileModal({ name, email, isOpen, onRequestClose }) {
+
   return (
     <Modal
       isOpen={isOpen}
@@ -10,7 +11,13 @@ function ProfileModal({ name, email, isOpen, onRequestClose }) {
       contentLabel='사용자 정보'
       style={{
         content: {
-          width: '20%', height: '30%', top: '20%', right: '5%', transform: 'translateY(-20%)'
+          width: '20%',
+          height: '30%',
+          top: '5%',
+          right: '3%',
+          left: 'auto',
+          bottom: 'auto',
+          transform: 'none'
         },
         overlay: { zIndex: 2000 }
       }}
