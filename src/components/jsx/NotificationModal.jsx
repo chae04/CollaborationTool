@@ -2,12 +2,12 @@ import React from "react";
 import Modal from 'react-modal';
 import '../css/NotificationModal.css';
 
-function Notification({IsNotificationOpen, onRequestClose}) {
+function Notification({isOpen, onRequestClose}) {
     
 
     return (
         <Modal
-            isOpen={IsNotificationOpen}
+            isOpen={isOpen}
             onRequestClose={onRequestClose}
             style={{
                 content: {

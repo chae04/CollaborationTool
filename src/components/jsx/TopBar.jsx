@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import '../css/TopBar.css';
 import Profile from './ProfileModal';
-import Notification from './NotificationModal';
+import Notification from './NotificationModal.jsx';
 import sideBarImg from '../../img/sideBar.png';
 import BellImg from '../../img/bell.png';
 import ProfileImg from '../../img/Profile.png';
@@ -41,8 +41,8 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     return (
         <div id='topBar'>
             <img id='sideBarBtn' src={sideBarImg} alt='사이드바' onClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-            <img src={BellImg} id='bellImg' onClick={openNotification}/>
-            <img src={ProfileImg} id='profileImg' onClick={openProfile}/>
+            <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification}/>
+            <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile}/>
 
             <Notification
                 isOpen={isNotificationOpen}
