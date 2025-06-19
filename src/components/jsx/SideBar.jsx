@@ -25,18 +25,25 @@ function SideBar({ isOpen, setIsOpen, onProjectSelect, projectData }) {
 
         {/* 프로젝트 목록 */}
         <div id='projectItems'>
-          {projectData?.map((project, index) => (
-            <ProjectItem
-              key={index}
-              name={project.name}
-              onClick={() => handleProjectClick({ name: project.name, id: project.id })}
-            />
-          ))}
+          {projectData?.length > 0 ? (
+            projectData.map((project) => (
+              <ProjectItem
+                key={project.id}
+                name={project.name}
+                onClick={() => handleProjectClick({ name: project.name, id: project.id })}
+              />
+            ))
+          ) : (
+            <p style={{ padding: '0.2rem', color: '#999' }}>
+              참여 중인 프로젝트 없음.
+            </p>
+          )}
+
           {/* ❌❌❌❌❌❌❌❌ 나중에 지울것 */}
-          <ProjectItem id={2} name={'테스트 프로젝트2'} onClick={() => handleProjectClick({ name: '테스트 프로젝트2', id: 2 })} />
+          {/* <ProjectItem id={2} name={'테스트 프로젝트2'} onClick={() => handleProjectClick({ name: '테스트 프로젝트2', id: 2 })} />
           <ProjectItem id={3} name={'테스트 프로젝트3'} onClick={() => handleProjectClick({ name: '테스트 프로젝트3', id: 3 })} />
           <ProjectItem id={4} name={'테스트 프로젝트4'} onClick={() => handleProjectClick({ name: '테스트 프로젝트4', id: 4 })} />
-          <ProjectItem id={5} name={'테스트 프로젝트5'} onClick={() => handleProjectClick({ name: '테스트 프로젝트5', id: 5 })} />
+          <ProjectItem id={5} name={'테스트 프로젝트5'} onClick={() => handleProjectClick({ name: '테스트 프로젝트5', id: 5 })} /> */}
         </div>
       </div>
 
