@@ -1,16 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import '../css/TopBar.css';
 import Profile from './ProfileModal';
-import Notification from './NotificationModal.jsx';
+import NotificationModal from './NotificationModal.jsx';
 import sideBarImg from '../../img/sideBar.png';
 import BellImg from '../../img/bell.png';
 import ProfileImg from '../../img/Profile.png';
 
 function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
-    // ⭐ isProfileOpen 변수명 소문자로 변경
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isNotificationOpen, setIsNotificationOpen] = useState(false);
     const [userInfo, setUserInfo] = useState(null);
+    const [notifications, setNotifications] = useState([]);
+
+    useEffect(() => {
+        if (isNotificationOpen) {
+            const storedUserInfo = localStorage.getItem('user_info');
+            const email = storedUserInfo ? JSON.parse(storedUserInfo).email : null;
+
+            if (!email) return;
+
+            fetch(`${process.env.REACT_APP_API_URL}/api/notifications?user_email=${email}`)
+                .then(res => res.json())
+                .then(data => setNotifications(data))
+                .catch(err => console.error('알림 가져오기 실패:', err));
+        }
+    }, [isNotificationOpen]);
 
     // isProfileOpen 상태가 변경될 때마다 useEffect 실행
     useEffect(() => {
@@ -37,23 +51,24 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     const openNotification = () => {
         setIsNotificationOpen(true);
     }
-    
+
     return (
         <div id='topBar'>
             <img id='sideBarBtn' src={sideBarImg} alt='사이드바' onClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-            <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification}/>
-            <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile}/>
+            <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification} />
+            <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile} />
 
-            <Notification
+            <NotificationModal
                 isOpen={isNotificationOpen}
                 onRequestClose={() => setIsNotificationOpen(false)}
+                notifications={notifications}
             />
 
-            <Profile 
+            <Profile
                 name={userInfo ? userInfo.name : ''}
                 email={userInfo ? userInfo.email : ''}
-                lastLogin={userInfo ? userInfo.lastLogin : ''} 
-                isOpen={isProfileOpen} 
+                lastLogin={userInfo ? userInfo.lastLogin : ''}
+                isOpen={isProfileOpen}
                 onRequestClose={() => setIsProfileOpen(false)}
             />
         </div>
