@@ -1,29 +1,33 @@
 import React from "react";
-import Modal from 'react-modal';
-import '../css/NotificationModal.css';
+import Modal from "react-modal";
+import NotificationList from "./NotificationList";
 
-function Notification({isOpen, onRequestClose}) {
-    
-
-    return (
-        <Modal
-            isOpen={isOpen}
-            onRequestClose={onRequestClose}
-            style={{
-                content: {
-                    width: '20%',
-                    height: '30%',
-                    left: '75%'
-                  },
-                  overlay: {
-                    zIndex: 2000
-                  }
-            }}
-        >
-            <h3>알림창</h3>
-            <button onClick={onRequestClose}>닫기</button>
-        </Modal>
-    )
+function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick }) {
+  return (
+    <Modal
+      isOpen={isOpen}
+      onRequestClose={onRequestClose}
+      style={{
+        content: {
+          width: "400px",
+          height: "300px",
+          right: "80px",
+          top: "40px",
+          left: "auto",
+          borderRadius: "10px",
+          padding: "20px"
+        },
+        overlay: {
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          zIndex: 2000
+        }
+      }}
+    >
+      <h3>🔔 알림 목록</h3>
+      <NotificationList notifications={notifications} onItemClick={onItemClick} />
+      <button onClick={onRequestClose}>닫기</button>
+    </Modal>
+  );
 }
 
-export default Notification;
+export default NotificationModal;

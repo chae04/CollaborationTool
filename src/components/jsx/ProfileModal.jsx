@@ -1,8 +1,10 @@
 import React from 'react';
 import Modal from 'react-modal';
 import '../css/ProfileModal.css';
+import { useUser } from './UserContext.jsx';
 
-function ProfileModal({ name, email, isOpen, onRequestClose }) {
+function ProfileModal({ isOpen, onRequestClose }) {
+  const { userInfo } = useUser();
 
   return (
     <Modal
@@ -11,20 +13,24 @@ function ProfileModal({ name, email, isOpen, onRequestClose }) {
       contentLabel='사용자 정보'
       style={{
         content: {
-          width: '20%',
-          height: '30%',
-          top: '5%',
-          right: '3%',
-          left: 'auto',
-          bottom: 'auto',
-          transform: 'none'
+          width: "400px",
+          height: "300px",
+          right: "30px",
+          top: "40px",
+          left: "auto",
+          borderRadius: "10px",
+          padding: "20px"
         },
-        overlay: { zIndex: 2000 }
+        overlay: {
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          zIndex: 2000
+        }
       }}
+
     >
       <h2>사용자 정보</h2>
-      <p>이름: {name}</p>
-      <p>이메일: {email}</p>
+      <p>이름: {userInfo?.name || '없음'}</p>
+      <p>이메일: {userInfo?.email || '없음'}</p>
       <button onClick={onRequestClose}>닫기</button>
     </Modal>
   );
