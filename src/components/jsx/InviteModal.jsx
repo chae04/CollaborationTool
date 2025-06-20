@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'react-modal';
 import '../css/InviteModal.css';
+import api from '../../utils/axios';
 
 function InviteModal({ isOpen, onRequestClose, projectData }) {
     const navigate = useNavigate();
@@ -35,45 +36,48 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
     }
 
     const handleCreateProject = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        // 현재 로그인 한 사용자 아이디 가져와야 함
-        const curUserId = 'test';
+    const token = localStorage.getItem("token");
+    const userInfo = JSON.parse(localStorage.getItem("user_info"));
 
-        const finalProjectData = {
-            name: projectData.name,
-            description: projectData.description,
-            ownerId: curUserId,
-            members: members,
-            access: projectData.access
-        };
-
-        try {
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/project`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(finalProjectData),
-            });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                console.log('프로젝트 생성 성공: ', data);
-                setApiMessage('프로젝트 생성 성공');
-                navigate('/');
-            }
-            else {
-                console.log('프로젝트 생성 실패: ', data);
-                setApiMessage('프로젝트 생성 실패');
-            }
-        }
-        catch (err) {
-            console.error('에러: ', err);
-            setApiMessage('서버 오류로 프로젝트 생성 실패');
-        }
+    if (!token || !userInfo) {
+        alert("로그인이 만료되었습니다. 다시 로그인해주세요.");
+        navigate("/");
+        return;
     }
+
+    const isSelfIncluded = members.some(m => m.email === userInfo.email);
+
+    const projectMembers = isSelfIncluded
+        ? members
+        : [...members, { email: userInfo.email, role: "admin" }];
+
+    const finalProjectData = {
+        name: projectData.name,
+        description: projectData.description,
+        ownerId: userInfo.email,
+        members: projectMembers,
+        access: projectData.access
+    };
+
+    try {
+        const response = await api.post("/api/project/", finalProjectData);
+
+        console.log('프로젝트 생성 성공: ', response.data);
+        setApiMessage('프로젝트 생성 성공');
+        navigate(`/Home/${response.data.project_id}`);
+
+    } catch (error) {
+        console.error('프로젝트 생성 실패: ', error.response?.data || error.message);
+        const errorMessage =
+        error.response?.data?.error ||
+        error.response?.data?.detail ||
+        '프로젝트 생성 실패';
+        setApiMessage(errorMessage);
+        alert(errorMessage);
+    }
+    };
 
     return (
         <Modal

@@ -38,7 +38,7 @@ function Login() {
     };
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/login/`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/token/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -46,32 +46,22 @@ function Login() {
         body: JSON.stringify(loginData),
       });
 
-      console.log('응답 상태 코드:', response.status);
-
-      let data = null;
-      try {
-        data = await response.json();
-      } catch (jsonErr) {
-        console.error('JSON 파싱 오류:', jsonErr);
-        setApiMessage('서버 응답 형식이 잘못되었습니다.');
-        return;
-      }
+      const data = await response.json();
 
       if (response.ok) {
         console.log('로그인 성공:', data);
         setApiMessage('로그인 성공');
 
-        // 토큰 저장
-        localStorage.setItem('token', data.token);
+        // SimpleJWT access token 저장
+        localStorage.setItem('token', data.access);
 
-        // 로그인 한 사용자 정보 저장해두기
-        localStorage.setItem('user_info', JSON.stringify(data.user));
+        // 사용자 이메일만 별도 저장
+        localStorage.setItem('user_info', JSON.stringify({ email: emailInput }));
 
-        // 홈 페이지 이동
         navigate('/Home');
       } else {
         console.warn('로그인 실패:', data);
-        setApiMessage(data?.error || '로그인 실패');
+        setApiMessage(data?.detail || '로그인 실패');
       }
 
     } catch (err) {
@@ -79,6 +69,7 @@ function Login() {
       setApiMessage('서버 오류로 로그인 실패');
     }
   };
+
 
   return (
     <div id="loginBox">
