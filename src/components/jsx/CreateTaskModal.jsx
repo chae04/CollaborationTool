@@ -46,6 +46,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
       form.append("files", file);
     }
     console.log("폼 데이터:", Object.fromEntries(form.entries()));
+    console.log("사용자 목록", users);
 
     try {
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/create`, {
@@ -62,8 +63,11 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
         const data = JSON.parse(text);
 
         if (!response.ok) {
-          alert(data.error || "업무 생성 실패");
-        } else {
+          console.warn("서버에서 받은 상태:", response.status);
+          console.warn("응답 본문:", text);
+          alert("업무 생성 실패: 서버 에러");
+        }
+        else {
           alert("업무 생성 성공!");
           onCreateSuccess(data);
           onRequestClose();
@@ -80,9 +84,11 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           setFile(null);
         }
       } catch (err) {
-        console.error("응답 파싱 실패:", text);
-        alert("서버 응답이 HTML입니다. (올바르지 않은 응답)");
+        // ✅ 불필요한 HTML 출력 제거
+        console.warn("서버 응답이 JSON이 아님"); // 간단한 로그만 남김
+        alert("서버 응답이 올바르지 않습니다.");
       }
+
 
     } catch (err) {
       console.error("업무 생성 중 오류:", err);
@@ -137,7 +143,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           <option value="">담당자 선택</option>
           {users.map((user, index) => (
             <option key={user.email || index} value={user.email}>
-              {user.name}
+              {user.name} ({user.email})
             </option>
           ))}
 

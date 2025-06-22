@@ -22,7 +22,7 @@ function InProgressList() {
         return res.json();
       })
       .then(data => {
-        const filtered = data.tasks.filter(task => task.status === 'in_progress');
+        const filtered = data.tasks.filter(task => task.status === 'In Progress');
         setTasks(filtered);
         setMembers(data.members);
       })
