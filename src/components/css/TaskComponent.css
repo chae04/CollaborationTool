@@ -1,4 +1,6 @@
 .card {
-    background-color: rgb(247, 243, 243);
+    border-radius: 10px;
+    border: 1px solid #ffcd4a;
+    padding: 20px;
     margin: 10px;
 }

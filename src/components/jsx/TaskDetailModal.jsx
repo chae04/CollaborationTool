@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Modal from "react-modal";
+import '../css/TaskDetailModal.css';
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
 import "../css/TaskDetail.css"
 import { useParams } from "react-router-dom";
@@ -55,26 +56,27 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                         left: "30%",
                         top: "20%",
                         maxHeight: "70%",
-                        overflowY: "auto",
+                        overflowY: "auto", 
                     },
                     overlay: { zIndex: 2000 },
                 }}
             >
-                <h2>업무 상세 정보</h2>
+                <form id="DetailTaskForm">
+                <h2 id="task-information">업무 상세 정보</h2>
                 <div>
                     <h4>제목</h4>
                     <p>{task.title}</p>
 
-                    <h4>설명</h4>
+                    <h4 id="explanationDetail">설명</h4>
                     <p>{task.description}</p>
 
-                    <h4>마감기한</h4>
+                    <h4 id="deadlineDetail">마감기한</h4>
                     <p>{task.deadline}</p>
 
-                    <h4>담당자</h4>
+                    <h4 id="managerDetail">담당자</h4>
                     <p>{task.assignee_email}</p>
 
-                    <h4>태그</h4>
+                    <h4 id="tagDetail">태그</h4>
                     {task.tags && task.tags.length > 0 ? (
                         <ul>
                             {task.tags.map((tag, index) => (
@@ -86,7 +88,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                     )}
 
 
-                    <h4>파일 첨부</h4>
+                    <h4 id="attachDetail">파일 첨부</h4>
                     {task.file_url ? (
                         <a href={task.file_url} target="_blank" rel="noopener noreferrer">
                             첨부 파일 다운로드
@@ -95,10 +97,11 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                         <p>첨부 파일 없음</p>
                     )}
                 </div>
-
-                <button onClick={onRequestClose}>닫기</button>
-                <button onClick={handleUpdateClick}>수정하기</button>
+                
+                <button id="DetailcloseBtn" onClick={onRequestClose}>닫기</button>
+                <button id="DetailchangeBtn" onClick={handleUpdateClick}>수정하기</button>
                 <button onClick={handleDelete}>삭제하기</button>
+                </form>
             </Modal>
 
             <UpdateTaskModal
