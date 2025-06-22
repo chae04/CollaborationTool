@@ -26,17 +26,40 @@ function TaskDetailModal({ isOpen, onRequestClose, task }) {
                 contentLabel="업무 상세 보기"
                 style={{
                     content: {
-                        width: "40%",
-                        height: "auto",
-                        left: "30%",
-                        top: "20%",
-                        maxHeight: "70%",
-                        overflowY: "auto", 
+                        width: "70%",
+                        height: "80%",
+                        left: "15%",
+                        top: "10%",
+                        borderRadius: "10px",
+                        background: "#fff",
+                        overflow: "hidden",
+                        display: "flex",
+                        flexDirection: "column",
                     },
                     overlay: { zIndex: 2000 },
                 }}
             >
+                <div className="task-detail-layout">
+                <div className="task-detail-left">
+                    <h2 className="task-detail-title">{task.title}</h2>
+                    <div className="task-detail-section">
+                        <strong>설명</strong>
+                        <p>{task.description}</p>
+                    </div>
+
+                    {/* 활동/댓글 영역: 이 부분은 임의로 구조 예시 */}
+                    <div className="task-detail-section">
+                        <strong>활동</strong>
+                        {/* 탭, 댓글 폼 등 필요에 따라 구현 */}
+                        <div className="task-comment-box">
+                        <span className="comment-usericon">🙂</span>
+                        <textarea className="comment-input" placeholder="댓글 추가..." />
+                        </div>
+                    </div>
+                </div>
+
                 <form id="DetailTaskForm">
+                <div className="task-detail-box">
                 <h2 id="task-information">업무 상세 정보</h2>
                 <div>
                     <h4>제목</h4>
@@ -63,10 +86,11 @@ function TaskDetailModal({ isOpen, onRequestClose, task }) {
                         <p>첨부 파일 없음</p>
                     )}
                 </div>
-                
+                </div>
+                </form>
+                </div>
                 <button id="DetailcloseBtn" onClick={onRequestClose}>닫기</button>
                 <button id="DetailchangeBtn" onClick={handleUpdateClick}>수정하기</button>
-                </form>
             </Modal>
 
             {/* 수정 모달 */}
