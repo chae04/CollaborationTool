@@ -22,7 +22,7 @@ function TodoList() {
                 return res.json();
             })
             .then(data => {
-                const filtered = data.tasks.filter(task => task.status === 'todo');
+                const filtered = data.tasks.filter(task => task.status === 'To Do');
                 setTasks(filtered);
                 setMembers(data.members);
             })

@@ -22,7 +22,7 @@ function DoneList() {
         return res.json();
       })
       .then(data => {
-        const filtered = data.tasks.filter(task => task.status === 'done');
+        const filtered = data.tasks.filter(task => task.status === 'Done');
         setTasks(filtered);
         setMembers(data.members);
       })
