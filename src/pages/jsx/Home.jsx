@@ -20,11 +20,20 @@ function Home() {
 
   //프로젝트 목록 가져오기
   useEffect(() => {
-    console.log("✅ API 주소:", process.env.REACT_APP_API_URL);
+    console.log("API 주소:", process.env.REACT_APP_API_URL);
 
     const fetchProjects = async () => {
+      const token = localStorage.getItem("token");
+      
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`);
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`, {
+          method: "GET",
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
+        });
+
         if (!response.ok) throw new Error('서버 응답 실패');
 
         const data = await response.json();
@@ -99,7 +108,6 @@ function Home() {
                 <div id='projectHeader'>
                   <h2>{selectedProject.name}</h2>
 
-                  {/* ⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️⭐️ 관리자만 manageprojectmodal 볼 수 있도록 수정하기 */}
                   <ManageProjectModal projectId={selectedProject.id} />
                 </div>
                 <div>

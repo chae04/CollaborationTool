@@ -66,6 +66,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
 
         console.log('프로젝트 생성 성공: ', response.data);
         setApiMessage('프로젝트 생성 성공');
+        onRequestClose();
         navigate(`/Home/${response.data.project_id}`);
 
     } catch (error) {

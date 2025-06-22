@@ -20,6 +20,8 @@ function App() {
           <Route path="/Home/:projectId" element={<Home />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/signupsuccess" element={<SignUpSuccess />} />
+          <Route path="/Home/:projectId" element={<Home />} />
+
         </Routes>
       </BrowserRouter>
     </UserProvider>

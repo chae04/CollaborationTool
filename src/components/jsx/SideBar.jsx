@@ -39,11 +39,7 @@ function SideBar({ isOpen, setIsOpen, onProjectSelect, projectData }) {
             </p>
           )}
 
-          {/* ❌❌❌❌❌❌❌❌ 나중에 지울것 */}
-          <ProjectItem id={2} name={'테스트 프로젝트2'} onClick={() => handleProjectClick({ name: '테스트 프로젝트2', id: 2 })} />
-          <ProjectItem id={3} name={'테스트 프로젝트3'} onClick={() => handleProjectClick({ name: '테스트 프로젝트3', id: 3 })} />
-          <ProjectItem id={4} name={'테스트 프로젝트4'} onClick={() => handleProjectClick({ name: '테스트 프로젝트4', id: 4 })} />
-          <ProjectItem id={5} name={'테스트 프로젝트5'} onClick={() => handleProjectClick({ name: '테스트 프로젝트5', id: 5 })} />
+
         </div>
       </div>
 
