@@ -4,7 +4,7 @@ import TaskComponent from './TaskComponent.jsx';
 import TaskDetailModal from './TaskDetailModal';
 import { useParams } from "react-router-dom";
 
-function Column({ cards }) {
+function Column({ cards, members }) {
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
     const [selectedTask, setSelectedTask] = useState(null);
     const { projectId } = useParams();
@@ -31,6 +31,8 @@ function Column({ cards }) {
 
             const data = await response.json();
             setSelectedTask(data);
+            console.log("선택된 넘길 task 정보:", data);
+
             setIsDetailModalOpen(true);
         } catch (error) {
             console.error('업무 상세 정보 로딩 오류:', error);
@@ -57,6 +59,7 @@ function Column({ cards }) {
                 isOpen={isDetailModalOpen}
                 onRequestClose={handleCloseDetailModal}
                 task={selectedTask}
+                members={members}
             />
         </div>
     );

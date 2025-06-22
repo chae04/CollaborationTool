@@ -1,47 +1,36 @@
 import React, { useState, useEffect } from "react";
 import Modal from "react-modal";
+import { useParams } from "react-router-dom";
 
 function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, users = [] }) {
+  const { projectId } = useParams();
+
   const [formData, setFormData] = useState({
     title: "",
     assignee_email: "",
     status: "",
     description: "",
-    access: "",
-    deadline: "",
+    due_date: "",
     tag: "",
   });
 
-  const [file, setFile] = useState(null); // 첨부 파일 상태
+  const [file, setFile] = useState(null);
+  const [selectedFileIdsToDelete, setSelectedFileIdsToDelete] = useState([]); // 파일 삭제용
 
   useEffect(() => {
-    if (!task || !isOpen) return;
+    console.log("task 내용 확인:", task);
 
-    setFormData(prev => {
-      // 이전 값과 task가 같으면 갱신 안 함
-      if (
-        prev.title === task.title &&
-        prev.description === task.description &&
-        prev.assignee_email === task.assignee_email &&
-        prev.status === task.status &&
-        prev.access === task.access &&
-        prev.deadline === (task.deadline?.substring(0, 10) || "") &&
-        prev.tag === task.tag
-      ) {
-        return prev; // 상태 안 바꿈
-      }
+    if (!isOpen || !task || Object.keys(task).length === 0) return;
 
-      return {
-        title: task.title || "",
-        assignee_email: task.assignee_email || "",
-        status: task.status || "",
-        description: task.description || "",
-        access: task.access || "",
-        deadline: task.deadline?.substring(0, 10) || "",
-        tag: task.tag || "",
-      };
+    setFormData({
+      title: task.title || "",
+      assignee_email: task.assignee || "",
+      status: task.status || "",
+      description: task.description || "",
+      due_date: task.due_date?.substring(0, 10) || "",
+      tag: task.tag || "",
     });
-  }, [task, isOpen]);
+  }, [isOpen, task, users]);
 
 
 
@@ -49,31 +38,48 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
     e.preventDefault();
 
     const form = new FormData();
+
+    // 폼 데이터
     Object.entries(formData).forEach(([key, value]) => {
       form.append(key, value);
     });
+
+    // 삭제할 파일들
+    selectedFileIdsToDelete.forEach((id) => {
+      form.append("delete_files", id);
+    });
+
     if (file) {
-      form.append("file", file);
+      form.append("files", file);
     }
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/task/${task.id}`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/update`, {
         method: "PUT",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: form,
       });
 
+      if (!response.ok) {
+        const text = await response.text();
+        alert("업무 수정 실패");
+        return;
+      }
       const data = await response.json();
 
       if (response.ok) {
         alert("업무 수정 성공!");
         onUpdateSuccess(data);
         onRequestClose();
-        setFile(null); // 파일 초기화
+        setFile(null);
+        setSelectedFileIdsToDelete([]);
       } else {
         alert(data.error || "업무 수정 실패");
       }
     } catch (error) {
-      console.error(error);
+      console.error("업무 수정 오류:", error);
       alert("서버 오류 발생");
     }
   };
@@ -113,27 +119,28 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
         <h4>마감기한</h4>
         <input
           type="date"
-          value={formData.deadline}
-          onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+          min={new Date().toISOString().split("T")[0]}
+          value={formData.due_date}
+          onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
         />
 
-        <h4>담당자</h4>
+        <h4 id="manager">담당자</h4>
         <select
           value={formData.assignee_email}
           onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
         >
           <option value="">담당자 선택</option>
-          {users.map((user) => (
-            <option key={user.email} value={user.email}>
+          {users.map((user, index) => (
+            <option key={user.email || index} value={user.email}>
               {user.name} ({user.email})
             </option>
           ))}
         </select>
 
-        <h4>태그</h4>
+        <h4 id="tag">태그 (쉼표로 구분)</h4>
         <input
           type="text"
-          placeholder="태그 입력"
+          placeholder="예: apple,banana"
           value={formData.tag}
           onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
         />

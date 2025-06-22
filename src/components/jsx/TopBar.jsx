@@ -41,7 +41,10 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     const fetchNotifications = async () => {
       try {
         const res = await fetch(`${process.env.REACT_APP_API_URL}/api/notifications/`, {
-          credentials: 'include',
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            "Content-Type": "application/json",
+          },
         });
         if (!res.ok) throw new Error('알림 불러오기 실패');
 

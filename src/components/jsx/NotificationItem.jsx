@@ -1,5 +1,3 @@
-import React from "react";
-
 function NotificationItem({ notification, onClick }) {
   return (
     <div className={`notification-item ${notification.is_read ? "read" : "unread"}`} onClick={() => onClick(notification.id)}>

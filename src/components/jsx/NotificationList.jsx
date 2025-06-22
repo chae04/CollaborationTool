@@ -1,5 +1,3 @@
-import React from "react";
-
 function NotificationList({ notifications = [], onItemClick }) {
   if (!Array.isArray(notifications)) {
     console.warn("NotificationList 받은 데이터 배열 아님:", notifications);
