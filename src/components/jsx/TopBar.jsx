@@ -15,7 +15,7 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
   // 사용자 정보 가져오기
   const fetchUserInfo = async () => {
     try {
-      const res = await fetch(`${process.env.REACT_APP_API_URL}/me`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
         credentials: 'include',
       });
       if (!res.ok) throw new Error('유저 정보 가져오기 실패');

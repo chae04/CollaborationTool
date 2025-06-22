@@ -1,57 +1,91 @@
 import React, { useState } from "react";
 import Modal from "react-modal";
+import { useParams } from "react-router-dom";
 
 function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }) {
   const [formData, setFormData] = useState({
     title: "",
     assignee_email: "",
-    status: "",
     description: "",
-    access: "",
+    access: "private",
     deadline: "",
-    tag: "",
+    tag: "", // 사용자는 문자열로 입력
   });
 
-  const [file, setFile] = useState(null); // 첨부 파일 상태
+  const [file, setFile] = useState(null);
+  const { projectId } = useParams();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const form = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      form.append(key, value);
-    });
-    if (file) {
-      form.append("file", file);
+    // 필수 항목 체크
+    const requiredFields = ['title', 'description', 'deadline', 'assignee_email', 'tag', 'access'];
+    const emptyField = requiredFields.find(field => !formData[field] || formData[field].trim() === "");
+
+    if (emptyField) {
+      alert(`"${emptyField}" 항목을 모두 입력해주세요.`);
+      return;
     }
 
+    const form = new FormData();
+
+    const tagArray = formData.tag
+      .split(",")
+      .map(tag => tag.trim())
+      .filter(tag => tag.length > 0);
+    form.append("tags", JSON.stringify(tagArray));
+
+    // 나머지 항목 추가
+    form.append("title", formData.title);
+    form.append("description", formData.description);
+    form.append("assignee_email", formData.assignee_email);
+    form.append("due_date", formData.deadline);
+    form.append("access", formData.access);
+
+    if (file) {
+      form.append("files", file);
+    }
+    console.log("폼 데이터:", Object.fromEntries(form.entries()));
+
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/task`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/create`, {
         method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: form,
       });
 
-      const data = await response.json();
+      const text = await response.text();
 
-      if (response.ok) {
-        alert("업무 생성 성공!");
-        onCreateSuccess(data);
-        onRequestClose();
-        setFormData({
-          title: "",
-          assignee_email: "",
-          status: "",
-          description: "",
-          access: "",
-          deadline: "",
-          tag: "",
-        });
-        setFile(null); // 파일 초기화
-      } else {
-        alert(data.error || "업무 생성 실패");
+      try {
+        const data = JSON.parse(text);
+
+        if (!response.ok) {
+          alert(data.error || "업무 생성 실패");
+        } else {
+          alert("업무 생성 성공!");
+          onCreateSuccess(data);
+          onRequestClose();
+
+          // 초기화
+          setFormData({
+            title: "",
+            assignee_email: "",
+            description: "",
+            access: "private",
+            deadline: "",
+            tag: "",
+          });
+          setFile(null);
+        }
+      } catch (err) {
+        console.error("응답 파싱 실패:", text);
+        alert("서버 응답이 HTML입니다. (올바르지 않은 응답)");
       }
-    } catch (error) {
-      console.error(error);
+
+    } catch (err) {
+      console.error("업무 생성 중 오류:", err);
       alert("서버 오류 발생");
     }
   };
@@ -101,17 +135,18 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
         >
           <option value="">담당자 선택</option>
-          {users.map((user) => (
-            <option key={user.email} value={user.email}>
-              {user.name} ({user.email})
+          {users.map((user, index) => (
+            <option key={user.email || index} value={user.email}>
+              {user.name}
             </option>
           ))}
+
         </select>
 
-        <h4>태그</h4>
+        <h4>태그 (쉼표로 구분)</h4>
         <input
           type="text"
-          placeholder="태그 입력"
+          placeholder="예: apple,banana"
           value={formData.tag}
           onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
         />

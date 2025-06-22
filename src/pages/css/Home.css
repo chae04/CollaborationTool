@@ -73,6 +73,28 @@
 }
 
 button.selected {
-  color: #ffb700;
-  font-size: 1.05em;
+    color: #ffb700;
+    font-size: 1.05em;
+}
+
+#createTaskBtn {
+    width: 105px;
+    height: 30px;
+    margin: 0px 10px 5px 0px;
+    padding: 10px;
+    background-color: rgb(253, 245, 237);;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#createTaskBtn:hover {
+    background-color: #ffb700;
+}
+
+#tabButtons {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: nowrap;
 }

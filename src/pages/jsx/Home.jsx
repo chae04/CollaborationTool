@@ -5,7 +5,10 @@ import TopBar from '../../components/jsx/TopBar';
 import ManageProjectModal from '../../components/jsx/ManageProjectModal';
 import TodoList from '../../components/jsx/TodoList.jsx';
 import InProgressList from '../../components/jsx/InProgressList.jsx';
+import addImg from '../../img/add.png';
+import CreateTaskModal from "../../components/jsx/CreateTaskModal.jsx";
 import DoneList from '../../components/jsx/DoneList.jsx';
+
 
 import '../css/Home.css';
 
@@ -14,28 +17,12 @@ function Home() {
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('todo');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
   const { projectId } = useParams();
   const navigate = useNavigate();
-  
+
   // 현재 로그인 한 사용자 확인용
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
-          credentials: 'include',
-        });
-        if (!res.ok) throw new Error('유저 정보 가져오기 실패');
-        const data = await res.json();
-        console.log('현재 로그인한 사용자:', data);
-      } catch (err) {
-        console.error('사용자 정보 로딩 실패:', err);
-      }
-    };
-
-    fetchUser();
-  }, []);
-
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem('token');
@@ -65,14 +52,11 @@ function Home() {
     fetchUser();
   }, []);
 
-
   //프로젝트 목록 가져오기
   useEffect(() => {
-    console.log("API 주소:", process.env.REACT_APP_API_URL);
-
     const fetchProjects = async () => {
       const token = localStorage.getItem("token");
-      
+
       try {
         const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`, {
           method: "GET",
@@ -94,7 +78,9 @@ function Home() {
             setSelectedProject(foundProject);
           }
           else {
-            setSelectedProject(data[0]);
+            const firstProject = data[0];
+            setSelectedProject(firstProject);
+            navigate(`/Home/${firstProject.id}`);
           }
         }
       }
@@ -116,7 +102,7 @@ function Home() {
   // selectedTab의 값에 따라 다른 정보를 보여줌
   const renderMainContent = () => {
     if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
-    console.log();
+
 
     switch (selectedTab) {
       case 'todo': return <TodoList />
@@ -160,14 +146,18 @@ function Home() {
                   {/* {selectedProject?.members?.some(
                     (m) => m.email === userInfo?.email && m.role === 'admin'
                   ) && ( */}
-                      <ManageProjectModal projectId={selectedProject.id} />
-                    {/* )} */}
+                  <ManageProjectModal projectId={selectedProject.id} />
+                  {/* )} */}
                 </div>
 
-                <div>
+                <div id='tabButtons'>
                   <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''} onClick={() => setSelectedTab('todo')}>할 일</button>
                   <button id='inProgressBtn' className={selectedTab === 'inProgress' ? 'selected' : ''} onClick={() => setSelectedTab('inProgress')}>진행 중</button>
                   <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
+                  <button id='createTaskBtn' onClick={() => setIsCreateModalOpen(true)}>
+                    <img src={addImg} alt="이슈 추가" style={{ width: '10px', marginRight: '6px' }} />
+                    이슈 만들기
+                  </button>
                 </div>
 
               </div>
@@ -180,6 +170,16 @@ function Home() {
             {selectedProject ? (
               <div>
                 {renderMainContent()}
+
+                <CreateTaskModal
+                  isOpen={isCreateModalOpen}
+                  onRequestClose={() => setIsCreateModalOpen(false)}
+                  status={selectedTab}
+                  users={selectedProject.members || []}
+                  onCreateSuccess={() => {
+                    setIsCreateModalOpen(false);
+                  }}
+                />
               </div>
             ) : null}
           </div>
