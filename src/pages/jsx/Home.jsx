@@ -17,6 +17,24 @@ function Home() {
   const [userInfo, setUserInfo] = useState(null);
   const { projectId } = useParams();
   const navigate = useNavigate();
+  
+  // 현재 로그인 한 사용자 확인용
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
+          credentials: 'include',
+        });
+        if (!res.ok) throw new Error('유저 정보 가져오기 실패');
+        const data = await res.json();
+        console.log('현재 로그인한 사용자:', data);
+      } catch (err) {
+        console.error('사용자 정보 로딩 실패:', err);
+      }
+    };
+
+    fetchUser();
+  }, []);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -54,12 +72,12 @@ function Home() {
       const token = localStorage.getItem("token");
 
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`, {
-          method: "GET",
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/projects/getprojects`, {
+          method: 'GET',
           headers: {
-            'Authorization': `Bearer ${token}`,
-            "Content-Type": "application/json"
-          }
+            'Authorization': `Bearer ${localStorage.getItem('token')}`,
+          },
+          credentials: 'include', // 쿠키 기반 인증이면 필수
         });
 
         if (!response.ok) throw new Error('서버 응답 실패');
@@ -96,6 +114,7 @@ function Home() {
   // selectedTab의 값에 따라 다른 정보를 보여줌
   const renderMainContent = () => {
     if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
+    console.log();
 
     switch (selectedTab) {
       case 'todo': return <TodoList />

@@ -1,4 +1,3 @@
-import React from 'react';
 import '../css/ProjectItem.css';
 
 function ProjectItem({name, onClick}) {
