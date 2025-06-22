@@ -68,16 +68,18 @@ function Home() {
 
   //프로젝트 목록 가져오기
   useEffect(() => {
+    console.log("API 주소:", process.env.REACT_APP_API_URL);
+
     const fetchProjects = async () => {
       const token = localStorage.getItem("token");
-
+      
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/projects/getprojects`, {
-          method: 'GET',
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`, {
+          method: "GET",
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('token')}`,
-          },
-          credentials: 'include', // 쿠키 기반 인증이면 필수
+            'Authorization': `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
         });
 
         if (!response.ok) throw new Error('서버 응답 실패');
@@ -85,18 +87,18 @@ function Home() {
         const data = await response.json();
         setProjectData(data);
 
+        // 초기 선택 프로젝트 지정 (가장 최근 걸로)
         if (data.length > 0) {
           const foundProject = data.find(p => String(p.id) === String(projectId));
           if (foundProject) {
             setSelectedProject(foundProject);
           }
           else {
-            const defaultProject = data[0];
-            setSelectedProject(defaultProject);
-            navigate(`/Home/${defaultProject.id}`);
+            setSelectedProject(data[0]);
           }
         }
-      } catch (error) {
+      }
+      catch (error) {
         console.error('프로젝트 불러오기 실패:', error);
       }
     };
