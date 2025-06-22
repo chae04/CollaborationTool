@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Modal from "react-modal";
+import '../css/CreateTaskModal.css';
 import { useParams } from "react-router-dom";
 
 function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }) {
@@ -104,15 +105,19 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
       style={{
         content: {
           width: "40%",
-          height: "65%",
-          left: "30%",
-          top: "20%",
+          height: "70%",
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)',
+          padding: '50px'
         },
         overlay: { zIndex: 2000 },
       }}
     >
-      <h2>업무 생성</h2>
-      <form onSubmit={handleSubmit}>
+      <h2 id='task-modalTitle'>업무 생성</h2>
+
+      <form id='createTaskForm' onSubmit={handleSubmit}>
+        <h4>제목</h4>
         <input
           type="text"
           placeholder="스크럼 제목"
@@ -120,7 +125,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
         />
 
-        <h4>설명</h4>
+        <h4 id="explanation">설명</h4>
         <input
           type="text"
           placeholder="설명 입력"
@@ -128,7 +133,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
         />
 
-        <h4>마감기한</h4>
+        <h4 id="deadline">마감기한</h4>
         <input
           type="date"
           min={new Date().toISOString().split("T")[0]}
@@ -136,8 +141,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
         />
 
-
-        <h4>담당자</h4>
+        <h4 id="manager">담당자</h4>
         <select
           value={formData.assignee_email}
           onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
@@ -151,7 +155,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
 
         </select>
 
-        <h4>태그 (쉼표로 구분)</h4>
+        <h4 id="tag">태그 (쉼표로 구분)</h4>
         <input
           type="text"
           placeholder="예: apple,banana"
@@ -159,7 +163,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
           onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
         />
 
-        <h4>파일 첨부</h4>
+        <h4 id="attach">파일 첨부</h4>
         <input
           type="file"
           onChange={(e) => setFile(e.target.files[0])}

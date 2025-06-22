@@ -1,3 +1,11 @@
 #taskForm > input {
     margin-bottom: 20px;
 }
+
+#task-modalTitle {
+    margin-bottom: 35px;
+}
+
+#explanation, #deadline, #manager, #tag, #attach {
+    margin-top: 10px;
+}
