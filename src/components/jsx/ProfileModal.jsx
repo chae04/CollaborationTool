@@ -1,11 +1,8 @@
 import React from 'react';
 import Modal from 'react-modal';
 import '../css/ProfileModal.css';
-import { useUser } from './UserContext.jsx';
 
-function ProfileModal({ isOpen, onRequestClose }) {
-  const { userInfo } = useUser();
-
+function ProfileModal({ isOpen, onRequestClose, userInfo }) {
   return (
     <Modal
       isOpen={isOpen}

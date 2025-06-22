@@ -14,17 +14,45 @@ function Home() {
   const [selectedProject, setSelectedProject] = useState(null);  // 선택된 프로젝트 저장
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('todo');
+  const [userInfo, setUserInfo] = useState(null);
   const { projectId } = useParams();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+
+      try {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me/`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          setUserInfo(data);
+        }
+        else {
+          console.error('사용자 정보 요청 실패');
+        }
+      } catch (err) {
+        console.error('에러:', err);
+      }
+    };
+
+    fetchUser();
+  }, []);
 
 
   //프로젝트 목록 가져오기
   useEffect(() => {
-    console.log("API 주소:", process.env.REACT_APP_API_URL);
-
     const fetchProjects = async () => {
       const token = localStorage.getItem("token");
-      
+
       try {
         const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`, {
           method: "GET",
@@ -39,25 +67,24 @@ function Home() {
         const data = await response.json();
         setProjectData(data);
 
-        // 초기 선택 프로젝트 지정 (가장 최근 걸로)
         if (data.length > 0) {
           const foundProject = data.find(p => String(p.id) === String(projectId));
           if (foundProject) {
             setSelectedProject(foundProject);
           }
           else {
-            setSelectedProject(data[0]);
+            const defaultProject = data[0];
+            setSelectedProject(defaultProject);
+            navigate(`/Home/${defaultProject.id}`);
           }
         }
-      }
-      catch (error) {
+      } catch (error) {
         console.error('프로젝트 불러오기 실패:', error);
       }
     };
 
     fetchProjects();
   }, [projectId]);
-
 
   // 선택된 프로젝트의 상세내용 출력
   const projectDetail = (project) => {
@@ -86,6 +113,7 @@ function Home() {
           isSidebarOpen={isSidebarOpen}
           setIsSidebarOpen={setIsSidebarOpen}
           projectData={projectData}
+          userInfo={userInfo}
         />
       </div>
 
@@ -108,17 +136,21 @@ function Home() {
                 <div id='projectHeader'>
                   <h2>{selectedProject.name}</h2>
 
-                  <ManageProjectModal projectId={selectedProject.id} />
+                  {/* {selectedProject?.members?.some(
+                    (m) => m.email === userInfo?.email && m.role === 'admin'
+                  ) && ( */}
+                      <ManageProjectModal projectId={selectedProject.id} />
+                    {/* )} */}
                 </div>
+
                 <div>
-                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''}  onClick={() => setSelectedTab('todo')}>할 일</button>
+                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''} onClick={() => setSelectedTab('todo')}>할 일</button>
                   <button id='inProgressBtn' className={selectedTab === 'inProgress' ? 'selected' : ''} onClick={() => setSelectedTab('inProgress')}>진행 중</button>
                   <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
                 </div>
 
               </div>
             ) : (
-              // 사용자가 아직 프로젝트 선택하기 전, 리스트 가장 상단에 있는 프로젝트 상세내용 띄워주도록 수정하기
               <h2>프로젝트를 선택해주세요.</h2>
             )}
           </div>
@@ -126,7 +158,6 @@ function Home() {
           <div id='mainBody' className={isSidebarOpen ? 'mainShifted' : ''}>
             {selectedProject ? (
               <div>
-                {/* 여기에 프로젝트 상세 내역 출력할 예정 */}
                 {renderMainContent()}
               </div>
             ) : null}

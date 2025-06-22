@@ -5,6 +5,7 @@ import Column from './Column.jsx';
 function TodoList() {
     const { projectId } = useParams();
     const [tasks, setTasks] = useState([]);
+    // path('<int:project_id>/<int:task_number>/detail/', TaskDetailView.as_view(), name='task-detail'),
 
     useEffect(() => {
         fetch(`${process.env.REACT_APP_API_URL}/api/tasks/todo/${projectId}`)
