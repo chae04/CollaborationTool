@@ -7,72 +7,95 @@ import BellImg from '../../img/bell.png';
 import ProfileImg from '../../img/Profile.png';
 
 function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
-    const [isNotificationOpen, setIsNotificationOpen] = useState(false);
-    const [userInfo, setUserInfo] = useState(null);
-    const [notifications, setNotifications] = useState([]);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [userInfo, setUserInfo] = useState(null);
+  const [notifications, setNotifications] = useState([]);
 
-    useEffect(() => {
-        if (isNotificationOpen) {
-            const storedUserInfo = localStorage.getItem('user_info');
-            const email = storedUserInfo ? JSON.parse(storedUserInfo).email : null;
-
-            if (!email) return;
-
-            fetch(`${process.env.REACT_APP_API_URL}/api/notifications?user_email=${email}`)
-                .then(res => res.json())
-                .then(data => setNotifications(data))
-                .catch(err => console.error('알림 가져오기 실패:', err));
-        }
-    }, [isNotificationOpen]);
-
-    // isProfileOpen 상태가 변경될 때마다 useEffect 실행
-    useEffect(() => {
-        if (isProfileOpen) { // 모달이 열릴 때만 정보를 불러오도록
-            const storedUserInfo = localStorage.getItem('user_info');
-            if (storedUserInfo) {
-                try {
-                    setUserInfo(JSON.parse(storedUserInfo));
-                } catch (e) {
-                    console.error('사용자 정보 파싱 오류:', e);
-                    setUserInfo(null);
-                }
-            } else {
-                console.warn('로컬 스토리지에 사용자 정보가 없습니다.');
-                setUserInfo(null);
-            }
-        }
-    }, [isProfileOpen]);
-
-    const openProfile = () => {
-        setIsProfileOpen(true);
+  // 사용자 정보 가져오기
+  const fetchUserInfo = async () => {
+    try {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/me`, {
+        credentials: 'include',
+      });
+      if (!res.ok) throw new Error('유저 정보 가져오기 실패');
+      const data = await res.json();
+      setUserInfo(data);
+    } catch (err) {
+      console.error('사용자 정보 에러:', err);
+      setUserInfo(null);
     }
+  };
 
-    const openNotification = () => {
-        setIsNotificationOpen(true);
+  // 프로필 열릴 때 유저 정보 불러오기
+  useEffect(() => {
+    if (isProfileOpen) {
+      fetchUserInfo();
     }
+  }, [isProfileOpen]);
 
-    return (
-        <div id='topBar'>
-            <img id='sideBarBtn' src={sideBarImg} alt='사이드바' onClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-            <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification} />
-            <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile} />
+  // 알림 목록 가져오기
+  useEffect(() => {
+    if (!isNotificationOpen) return;
 
-            <NotificationModal
-                isOpen={isNotificationOpen}
-                onRequestClose={() => setIsNotificationOpen(false)}
-                notifications={notifications}
-            />
+    const fetchNotifications = async () => {
+      try {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/notifications/`, {
+          credentials: 'include',
+        });
+        if (!res.ok) throw new Error('알림 불러오기 실패');
 
-            <Profile
-                name={userInfo ? userInfo.name : ''}
-                email={userInfo ? userInfo.email : ''}
-                lastLogin={userInfo ? userInfo.lastLogin : ''}
-                isOpen={isProfileOpen}
-                onRequestClose={() => setIsProfileOpen(false)}
-            />
-        </div>
-    )
+        const data = await res.json();
+
+        if (Array.isArray(data)) {
+          setNotifications(data);
+        } else {
+          console.warn("알림 응답이 배열이 아님:", data);
+          setNotifications([]);
+        }
+      } catch (err) {
+        console.error('알림 API 오류:', err);
+        setNotifications([]);
+      }
+    };
+
+    fetchNotifications();
+  }, [isNotificationOpen]);
+
+  const openProfile = () => {
+    setIsProfileOpen(true);
+  };
+
+  const openNotification = () => {
+    setIsNotificationOpen(true);
+  };
+
+  return (
+    <div id='topBar'>
+      <img
+        id='sideBarBtn'
+        src={sideBarImg}
+        alt='사이드바'
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+      />
+      <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification} />
+      <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile} />
+
+      <NotificationModal
+        isOpen={isNotificationOpen}
+        onRequestClose={() => setIsNotificationOpen(false)}
+        notifications={notifications}
+      />
+
+      <Profile
+        name={userInfo ? userInfo.name : ''}
+        email={userInfo ? userInfo.email : ''}
+        lastLogin={userInfo ? userInfo.lastLogin : ''}
+        isOpen={isProfileOpen}
+        onRequestClose={() => setIsProfileOpen(false)}
+      />
+    </div>
+  );
 }
 
 export default TopBar;

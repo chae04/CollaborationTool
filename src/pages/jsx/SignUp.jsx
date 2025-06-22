@@ -20,7 +20,7 @@ function SignUp() {
     }
 
     try {
-      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/checknumber`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/emailcheck`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, authNum }),
@@ -87,27 +87,43 @@ function SignUp() {
     }
   };
 
-  // 이메일 중복 확인
-  const handleCheckEmail = async () => {
-    const email = document.getElementById('email').value;
+  const handleRequestOTP = async () => {
+    const email = document.getElementById('email').value.trim();
+
     if (!email) {
       alert('이메일을 입력하세요.');
       return;
     }
 
     try {
+      // 이메일 중복 확인
       const res = await fetch(`${process.env.REACT_APP_API_URL}/api/emailcheck?email=${encodeURIComponent(email)}`);
       const data = await res.json();
-      if (data.exists) {
-        alert('이미 사용 중인 이메일입니다.');
+
+      if (data.isDuplicate) {
+        alert('이미 가입된 이메일입니다.');
+        return;
+      }
+
+      // OTP 요청
+      const otpRes = await fetch(`${process.env.REACT_APP_API_URL}/api/send-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+
+      if (otpRes.ok) {
+        alert('인증번호가 이메일로 전송되었습니다!');
       } else {
-        alert('사용 가능한 이메일입니다.');
+        const errData = await otpRes.json();
+        alert(errData.error || '인증번호 전송 실패');
       }
     } catch (err) {
       console.error(err);
-      alert('이메일 확인 중 오류 발생');
+      alert('서버 오류 발생');
     }
   };
+
 
   return (
     <div id="signUpBox">
@@ -116,12 +132,12 @@ function SignUp() {
         <label htmlFor="email">이메일</label>
         <div className="InputContainer">
           <input id="email" type="text" placeholder="이메일 입력" />
-          <button id="checkEmailBtn" type="button" onClick={handleCheckEmail}>인증번호 요청</button> <br />
+          <button id="checkEmailBtn" type="button" onClick={handleRequestOTP}>인증번호 요청</button> <br />
         </div>
 
         <label htmlFor="emailCheck">이메일 본인 확인</label>
         <div className='InputContainer'>
-          <input id='emailCheck' type='text' maxLength={4} placeholder='4자리 숫자 입력'
+          <input id='emailCheck' type='text' maxLength={4} placeholder='6자리 숫자 입력'
             onInput={e => {
               e.target.value = e.target.value.replace(/[^0-9]/g, ''); // 숫자만
             }} />

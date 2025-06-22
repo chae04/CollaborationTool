@@ -14,6 +14,7 @@ function SideBar({ isOpen, setIsOpen, onProjectSelect, projectData }) {
     onProjectSelect(project);
     navigate(`/Home/${project.id}`);
   }
+  
   return (
     <div>
       {/* 사이드바 */}

@@ -15,7 +15,26 @@ function Home() {
   const [projectData, setProjectData] = useState(null);
   const [selectedTab, setSelectedTab] = useState('todo');
   const { projectId } = useParams();
+  const [userInfo, setUserInfo] = useState(null);
   const navigate = useNavigate();
+  
+  // 현재 로그인 한 사용자 확인용
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
+          credentials: 'include',
+        });
+        if (!res.ok) throw new Error('유저 정보 가져오기 실패');
+        const data = await res.json();
+        console.log('현재 로그인한 사용자:', data);
+      } catch (err) {
+        console.error('사용자 정보 로딩 실패:', err);
+      }
+    };
+
+    fetchUser();
+  }, []);
 
 
   //프로젝트 목록 가져오기
@@ -24,24 +43,23 @@ function Home() {
 
     const fetchProjects = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/getprojects`);
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/projects/getprojects`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('token')}`,
+          },
+          credentials: 'include', // 쿠키 기반 인증이면 필수
+        });
+
         if (!response.ok) throw new Error('서버 응답 실패');
 
         const data = await response.json();
         setProjectData(data);
 
-        // 초기 선택 프로젝트 지정 (가장 최근 걸로)
-        if (data.length > 0) {
-          const foundProject = data.find(p => String(p.id) === String(projectId));
-          if (foundProject) {
-            setSelectedProject(foundProject);
-          }
-          else {
-            setSelectedProject(data[0]);
-          }
-        }
-      }
-      catch (error) {
+        const foundProject = data.find(p => String(p.id) === String(projectId));
+        setSelectedProject(foundProject || data[0]);
+
+      } catch (error) {
         console.error('프로젝트 불러오기 실패:', error);
       }
     };
@@ -60,6 +78,7 @@ function Home() {
   // selectedTab의 값에 따라 다른 정보를 보여줌
   const renderMainContent = () => {
     if (!selectedProject) { return; }    // 프로젝트가 선택되지 않았을 때
+    console.log();
 
     switch (selectedTab) {
       case 'todo': return <TodoList />
@@ -103,7 +122,7 @@ function Home() {
                   <ManageProjectModal projectId={selectedProject.id} />
                 </div>
                 <div>
-                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''}  onClick={() => setSelectedTab('todo')}>할 일</button>
+                  <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''} onClick={() => setSelectedTab('todo')}>할 일</button>
                   <button id='inProgressBtn' className={selectedTab === 'inProgress' ? 'selected' : ''} onClick={() => setSelectedTab('inProgress')}>진행 중</button>
                   <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
                 </div>
