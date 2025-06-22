@@ -37,3 +37,14 @@
 #explanationDetail, #deadlineDetail, #managerDetail, #tagDetail, #attachDetail {
     margin-top: 30px;
 }
+
+#taskDetailBtnBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#taskDetailBtnBox button {
+    margin: 10px;
+}
