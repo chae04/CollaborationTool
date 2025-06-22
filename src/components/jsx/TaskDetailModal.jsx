@@ -71,10 +71,10 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                     <p>{task.description}</p>
 
                     <h4 id="deadlineDetail">마감기한</h4>
-                    <p>{task.deadline}</p>
+                    <p>{task.due_date}</p>
 
                     <h4 id="managerDetail">담당자</h4>
-                    <p>{task.assignee_email}</p>
+                    <p>{task.assignee}</p>
 
                     <h4 id="tagDetail">태그</h4>
                     {task.tags && task.tags.length > 0 ? (
