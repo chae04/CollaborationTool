@@ -47,7 +47,6 @@ function Column({ cards, members }) {
 
     return (
         <div className="col">
-            <hr />
             {cards.map(card => (
                 <div key={card.id} onClick={() => handleOpenDetailModal(card.id)}>
                     <TaskComponent componentId={card.id} card={card} />
