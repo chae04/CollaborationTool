@@ -4,31 +4,72 @@
     width: 100%;
 }
 
+.task-detail-title, .task-detail-section {
+    margin-bottom: 35px;
+}
+
 .task-detail-left {
     flex: 2;
-    padding: 40px 32px 40px 40px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
-    gap: 40px;
     min-width: 0;
 }
 
-.task-comment-box {
-    min-height: 200px;
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 16px;
+.comment-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 18px;
 }
 
-#comment-input {
+.comment-editable {
+  flex: 1;
+  min-width: 0;
+  min-height: 80px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  background: #fff;
+  color: #222;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.add-comment-btn {
+  width: 120px;
+  min-width: 80px;
+  background: #fdf1c2;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: stretch;
+  transition: background 0.2s;
+}
+
+.comment-editable:empty:before {
+  content: attr(placeholder);
+  color: #bbb;
+  position: absolute;
+  pointer-events: none;
+  left: 10px;
+  top: 10px;
+}
+
+
+.DetailTaskForm {
     flex: 1;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    min-height: 150px;  
-    padding: 16px 18px;    
-    font-size: 1rem;
-    resize: vertical;
+    padding: 36px 32px 36px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 280px;
 }
 
 .task-detail-box {
@@ -37,15 +78,6 @@
     padding: 28px 22px;
     background: #fff;
     height: 100%;
-}
-
-#DetailTaskForm {
-    flex: 1;
-    padding: 36px 32px 36px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-width: 280px;
 }
 
 #task-information {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useRef } from "react";
 import Modal from "react-modal";
 import '../css/TaskDetailModal.css';
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
@@ -9,8 +9,33 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedCard, setSelectedCard] = useState(null);
     const { projectId } = useParams();
+    const editableRef = useRef(null);
+    const [comments, setComments] = useState([]); // 댓글 목록
 
     if (!task) return null;
+
+        // 댓글 입력값 읽기 (원한다면 상태로 저장 가능)
+    const handleInput = () => {
+        const value = editableRef.current.innerText;
+
+        // setState로 관리 가능: setComment(value);
+        // console.log(value);
+    };
+
+        // 댓글 추가 함수
+    const handleAddComment = () => {
+        const value = editableRef.current.innerText.trim();
+        if (!value) return;
+        setComments([
+            ...comments,
+            {
+                id: Date.now(),
+                user:  "익명",
+                text: value
+            }
+        ]);
+        editableRef.current.innerText = ""; // 입력창 초기화
+    };
 
     const handleUpdateClick = () => {
         setSelectedCard(task);
@@ -72,10 +97,31 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                             <p>{task.description}</p>
                         </div>
 
-                        <div className="task-detail-section">
-                            <strong>댓글</strong>
-                            <div className="task-comment-box">
-                                <textarea className="comment-input" placeholder="댓글 추가..." />
+                        <strong>댓글</strong>
+                        <div className="commentRow">
+                            <div
+                            className="comment-editable"
+                            contentEditable="true"
+                            placeholder="댓글 추가..."
+                            suppressContentEditableWarning={true}
+                            style={{
+                                minHeight: "80px",
+                                padding: "10px",
+                                border: "1px solid #ccc",
+                                borderRadius: "10px",
+                                fontSize: "13px",
+                                outline: "none"
+                            }}
+                            />
+                            <button className="add-comment-btn" type="button">댓글 추가</button>
+                        </div>
+                        <div className="comment-list">
+                                {comments.map(comment => (
+                                    <div className="comment-item" key={comment.id}>
+                                        <span className="comment-user">{comment.user}</span>
+                                        <span className="comment-content">{comment.text}</span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -116,7 +162,6 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                             </div>
                         </div>
                     </form>
-                </div>
 
                 <div id="taskDetailBtnBox">
                     <button onClick={handleDelete}>삭제하기</button>
