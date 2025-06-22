@@ -42,6 +42,7 @@ function TaskComponent({ componentId, card }) {
                 className="status-select"
                 value={card.status}
                 onChange={handleStatusChange}
+                onClick={(e) => e.stopPropagation()}
             >
                 <option value="To Do">To Do</option>
                 <option value="In Progress">In Progress</option>

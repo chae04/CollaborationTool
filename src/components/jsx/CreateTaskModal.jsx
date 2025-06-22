@@ -6,9 +6,9 @@ import { useParams } from "react-router-dom";
 function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }) {
   const [formData, setFormData] = useState({
     title: "",
-    assignee_email: "",
+    assignee: "",
     description: "",
-    deadline: "",
+    due_date: "",
     tag: "",
   });
 
@@ -19,7 +19,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     e.preventDefault();
 
     // 필수 항목 체크
-    const requiredFields = ['title', 'description', 'deadline', 'assignee_email', 'tag'];
+    const requiredFields = ['title', 'description', 'due_date', 'assignee', 'tag'];
     const emptyField = requiredFields.find(field => !formData[field] || formData[field].trim() === "");
 
     if (emptyField) {
@@ -29,23 +29,24 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
 
     const form = new FormData();
 
+    // 태그 처리
     const tagArray = formData.tag
       .split(",")
       .map(tag => tag.trim())
       .filter(tag => tag.length > 0);
     form.append("tags", JSON.stringify(tagArray));
 
-    // 나머지 항목 추가
+    // 나머지 필드 추가
     form.append("title", formData.title);
     form.append("description", formData.description);
-    form.append("assignee_email", formData.assignee_email);
-    form.append("due_date", formData.deadline);
+    form.append("assignee_email", formData.assignee);
+    form.append("due_date", formData.due_date);
 
     if (file) {
       form.append("files", file);
     }
+
     console.log("폼 데이터:", Object.fromEntries(form.entries()));
-    console.log("사용자 목록", users);
 
     try {
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/create`, {
@@ -56,42 +57,29 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
         body: form,
       });
 
-      const text = await response.text();
-
-      try {
-        const data = JSON.parse(text);
-
-        if (!response.ok) {
-          console.warn("서버에서 받은 상태:", response.status);
-          console.warn("응답 본문:", text);
-          alert("업무 생성 실패: 서버 에러");
-        }
-        else {
-          alert("업무 생성 성공!");
-          onCreateSuccess(data);
-          onRequestClose();
-
-          // 초기화
-          setFormData({
-            title: "",
-            assignee_email: "",
-            description: "",
-            deadline: "",
-            tag: "",
-          });
-          setFile(null);
-        }
-      } catch (err) {
-        // ✅ 불필요한 HTML 출력 제거
-        console.warn("서버 응답이 JSON이 아님"); // 간단한 로그만 남김
-        alert("서버 응답이 올바르지 않습니다.");
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        alert("서버에서 잘못된 응답이 왔습니다.");
+        return;
       }
 
+      const data = await response.json();
 
+      if (!response.ok) {
+        alert("업무 생성 실패: " + (data.error || "서버 에러"));
+        return;
+      }
+
+      alert("업무 생성 성공!");
+      onCreateSuccess(data);
+      onRequestClose();
+      setFormData({ title: "", assignee: "", description: "", due_date: "", tag: "" });
+      setFile(null);
     } catch (err) {
-      console.error("업무 생성 중 오류:", err);
+      console.error("업무 생성 중 오류:", err.message);
       alert("서버 오류 발생");
     }
+
   };
 
   return (
@@ -134,14 +122,14 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
         <input
           type="date"
           min={new Date().toISOString().split("T")[0]}
-          value={formData.deadline}
-          onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+          value={formData.due_date}
+          onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
         />
 
         <h4 id="manager">담당자</h4>
         <select
-          value={formData.assignee_email}
-          onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
+          value={formData.assignee}
+          onChange={(e) => setFormData({ ...formData, assignee: e.target.value })}
         >
           <option value="">담당자 선택</option>
           {users.map((user, index) => (
