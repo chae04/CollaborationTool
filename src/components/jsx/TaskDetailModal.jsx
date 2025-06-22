@@ -72,12 +72,9 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                             <p>{task.description}</p>
                         </div>
 
-                        {/* 활동/댓글 영역: 이 부분은 임의로 구조 예시 */}
                         <div className="task-detail-section">
-                            <strong>활동</strong>
-                            {/* 탭, 댓글 폼 등 필요에 따라 구현 */}
+                            <strong>댓글</strong>
                             <div className="task-comment-box">
-                                <span className="comment-usericon">🙂</span>
                                 <textarea className="comment-input" placeholder="댓글 추가..." />
                             </div>
                         </div>
@@ -85,13 +82,10 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
 
                     <form id="DetailTaskForm">
                         <div className="task-detail-box">
-                            <h2 id="task-information">업무 상세 정보</h2>
+                            <h3 id="task-information">업무 상세 정보</h3>
                             <div>
                                 <h4>제목</h4>
                                 <p>{task.title}</p>
-
-                                <h4 id="explanationDetail">설명</h4>
-                                <p>{task.description}</p>
 
                                 <h4 id="deadlineDetail">마감기한</h4>
                                 <p>{task.due_date}</p>
@@ -125,9 +119,9 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                 </div>
 
                 <div id="taskDetailBtnBox">
-                    <button id="DetailcloseBtn" onClick={onRequestClose}>닫기</button>
-                    <button id="DetailchangeBtn" onClick={handleUpdateClick}>수정하기</button>
                     <button onClick={handleDelete}>삭제하기</button>
+                    <button id="DetailchangeBtn" onClick={handleUpdateClick}>수정하기</button>
+                    <button id="DetailcloseBtn" onClick={onRequestClose}>닫기</button>
                 </div>
             </Modal>
 
