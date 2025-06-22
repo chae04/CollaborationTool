@@ -8,7 +8,6 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     title: "",
     assignee_email: "",
     description: "",
-    access: "private",
     deadline: "",
     tag: "",
   });
@@ -20,7 +19,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     e.preventDefault();
 
     // 필수 항목 체크
-    const requiredFields = ['title', 'description', 'deadline', 'assignee_email', 'tag', 'access'];
+    const requiredFields = ['title', 'description', 'deadline', 'assignee_email', 'tag'];
     const emptyField = requiredFields.find(field => !formData[field] || formData[field].trim() === "");
 
     if (emptyField) {
@@ -41,7 +40,6 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     form.append("description", formData.description);
     form.append("assignee_email", formData.assignee_email);
     form.append("due_date", formData.deadline);
-    form.append("access", formData.access);
 
     if (file) {
       form.append("files", file);
@@ -78,7 +76,6 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
             title: "",
             assignee_email: "",
             description: "",
-            access: "private",
             deadline: "",
             tag: "",
           });
@@ -152,7 +149,6 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
               {user.name} ({user.email})
             </option>
           ))}
-
         </select>
 
         <h4 id="tag">태그 (쉼표로 구분)</h4>

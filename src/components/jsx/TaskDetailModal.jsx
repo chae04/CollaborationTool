@@ -2,20 +2,45 @@ import React, { useState } from "react";
 import Modal from "react-modal";
 import '../css/TaskDetailModal.css';
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
+import "../css/TaskDetail.css"
+import { useParams } from "react-router-dom";
 
-function TaskDetailModal({ isOpen, onRequestClose, task }) {
-
+function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedCard, setSelectedCard] = useState(null);
+    const { projectId } = useParams();
 
-    if (!task) {
-        return null;
-    }
+    if (!task) return null;
 
-    // '수정하기' 버튼 클릭 시 호출될 함수
     const handleUpdateClick = () => {
-        setSelectedCard(task); // 현재 상세 보기 중인 task를 selectedCard에 저장
+        setSelectedCard(task);
+        console.log("수정하기로 넘길 task 정보:", task);
         setIsUpdateModalOpen(true);
+    };
+
+    const handleDelete = async () => {
+        const confirmed = window.confirm("정말 이 업무를 삭제하시겠습니까?");
+        if (!confirmed) return;
+
+        try {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/delete`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                },
+            });
+
+            if (!res.ok) {
+                alert("삭제 실패");
+                return;
+            }
+
+            alert("삭제 완료!");
+            onRequestClose(); // 상세 모달 닫기
+        } catch (err) {
+            console.error("삭제 오류:", err);
+            alert("서버 오류로 삭제 실패");
+        }
     };
 
     return (
@@ -69,13 +94,22 @@ function TaskDetailModal({ isOpen, onRequestClose, task }) {
                     <p>{task.description}</p>
 
                     <h4 id="deadlineDetail">마감기한</h4>
-                    <p>{task.deadline}</p>
+                    <p>{task.due_date}</p>
 
                     <h4 id="managerDetail">담당자</h4>
-                    <p>{task.assignee_email}</p>
+                    <p>{task.assignee}</p>
 
                     <h4 id="tagDetail">태그</h4>
-                    <p>{task.tag}</p>
+                    {task.tags && task.tags.length > 0 ? (
+                        <ul>
+                            {task.tags.map((tag, index) => (
+                                <li key={index}>#{tag}</li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p>태그 없음</p>
+                    )}
+
 
                     <h4 id="attachDetail">파일 첨부</h4>
                     {task.file_url ? (
@@ -91,13 +125,18 @@ function TaskDetailModal({ isOpen, onRequestClose, task }) {
                 </div>
                 <button id="DetailcloseBtn" onClick={onRequestClose}>닫기</button>
                 <button id="DetailchangeBtn" onClick={handleUpdateClick}>수정하기</button>
+                <button onClick={handleDelete}>삭제하기</button>
             </Modal>
 
-            {/* 수정 모달 */}
             <UpdateTaskModal
                 isOpen={isUpdateModalOpen}
                 onRequestClose={() => setIsUpdateModalOpen(false)}
-                card={selectedCard}
+                onUpdateSuccess={() => {
+                    setIsUpdateModalOpen(false);
+                    onRequestClose();
+                }}
+                task={selectedCard}
+                users={members}
             />
         </>
     );

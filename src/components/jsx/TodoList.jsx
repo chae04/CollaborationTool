@@ -16,8 +16,8 @@ function TodoList() {
         })
             .then(async res => {
                 if (!res.ok) {
-                    const errText = await res.text();
-                    throw new Error(`HTTP ${res.status}: ${errText}`);
+                    console.warn(`할 일 가져오기 실패: HTTP ${res.status}`);
+                    throw new Error("API 요청 실패");
                 }
                 return res.json();
             })
@@ -26,7 +26,9 @@ function TodoList() {
                 setTasks(filtered);
                 setMembers(data.members);
             })
-            .catch(err => console.error('할 일 가져오기 실패:', err));
+            .catch(() => {
+                console.warn("할 일 데이터를 불러오는 중 오류 발생");
+            });
     }, [projectId]);
 
     const data = tasks.map(task => ({
@@ -43,7 +45,6 @@ function TodoList() {
             )}
         </div>
     );
-
 }
 
 export default TodoList;

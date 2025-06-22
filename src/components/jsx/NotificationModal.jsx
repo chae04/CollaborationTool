@@ -24,7 +24,15 @@ function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick 
       }}
     >
       <h3>🔔 알림 목록</h3>
-      <NotificationList notifications={notifications} onItemClick={onItemClick} />
+
+      {notifications.length === 0 ? (
+        <p style={{ marginTop: "20px", color: "#777", textAlign: "center" }}>
+          알림이 없습니다.
+        </p>
+      ) : (
+        <NotificationList notifications={notifications} onItemClick={onItemClick} />
+      )}
+
       <button onClick={onRequestClose}>닫기</button>
     </Modal>
   );
