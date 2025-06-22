@@ -9,7 +9,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     description: "",
     access: "private",
     deadline: "",
-    tag: "", // 사용자는 문자열로 입력
+    tag: "",
   });
 
   const [file, setFile] = useState(null);
@@ -49,7 +49,7 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     console.log("사용자 목록", users);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/create`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/create`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -131,9 +131,11 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
         <h4>마감기한</h4>
         <input
           type="date"
+          min={new Date().toISOString().split("T")[0]}
           value={formData.deadline}
           onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
         />
+
 
         <h4>담당자</h4>
         <select

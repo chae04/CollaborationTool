@@ -15,8 +15,23 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
   const [file, setFile] = useState(null); // 첨부 파일 상태
 
   useEffect(() => {
-    if (task) {
-      setFormData({
+    if (!task || !isOpen) return;
+
+    setFormData(prev => {
+      // 이전 값과 task가 같으면 갱신 안 함
+      if (
+        prev.title === task.title &&
+        prev.description === task.description &&
+        prev.assignee_email === task.assignee_email &&
+        prev.status === task.status &&
+        prev.access === task.access &&
+        prev.deadline === (task.deadline?.substring(0, 10) || "") &&
+        prev.tag === task.tag
+      ) {
+        return prev; // 상태 안 바꿈
+      }
+
+      return {
         title: task.title || "",
         assignee_email: task.assignee_email || "",
         status: task.status || "",
@@ -24,9 +39,11 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
         access: task.access || "",
         deadline: task.deadline?.substring(0, 10) || "",
         tag: task.tag || "",
-      });
-    }
-  }, [task]);
+      };
+    });
+  }, [task, isOpen]);
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
