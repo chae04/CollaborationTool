@@ -2,6 +2,7 @@
     display: flex;
     height: 100%;
     width: 100%;
+    flex-direction: row;
 }
 
 .task-detail-title, .task-detail-section {
@@ -10,61 +11,58 @@
 
 .task-detail-left {
     flex: 2;
+    width: 100px;
     padding: 40px;
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.comment-row {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 16px;
-  width: 100%;
-  margin-bottom: 18px;
+.commentRow {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 18px;
+    align-items: stretch;
 }
 
 .comment-editable {
-  flex: 1;
-  min-width: 0;
-  min-height: 80px;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 1rem;
-  outline: none;
-  background: #fff;
-  color: #222;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.add-comment-btn {
-  width: 120px;
-  min-width: 80px;
-  background: #fdf1c2;
-  border: none;
-  border-radius: 10px;
-  font-size: 1.13rem;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: stretch;
-  transition: background 0.2s;
+    width: 600px;
+    min-width: 0;
+    min-height: 70px;
+    padding: 20px;
+    border: 1px solid ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    background: #fff;
+    color: #222;
+    position: relative;
+    box-sizing: border-box;
 }
 
 .comment-editable:empty:before {
-  content: attr(placeholder);
-  color: #bbb;
-  position: absolute;
-  pointer-events: none;
-  left: 10px;
-  top: 10px;
+    content: attr(placeholder);
+    color: #bbb;
+    position: absolute;
+    pointer-events: none;
+    left: 10px;
+    top: 10px;
 }
 
+#add-comment-btn {
+    width: 100px;
+    min-width: 80px;
+    min-height: 80px;
+    margin: 10px;
+    background: #fdf1c2;
+    border: none;
+    cursor: pointer;
+    align-self: stretch;
+}
 
-.DetailTaskForm {
+#DetailTaskForm {
     flex: 1;
+    width: 310px;
     padding: 36px 32px 36px 20px;
     display: flex;
     flex-direction: column;

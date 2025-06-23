@@ -113,16 +113,16 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                                 outline: "none"
                             }}
                             />
-                            <button className="add-comment-btn" type="button">댓글 추가</button>
+                            <button id="add-comment-btn" type="button">댓글 추가</button>
                         </div>
+                        
                         <div className="comment-list">
                                 {comments.map(comment => (
                                     <div className="comment-item" key={comment.id}>
-                                        <span className="comment-user">{comment.user}</span>
-                                        <span className="comment-content">{comment.text}</span>
-                                    </div>
-                                ))}
-                            </div>
+                                    <span className="comment-user">{comment.user}</span>
+                                    <span className="comment-content">{comment.text}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
@@ -162,6 +162,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                             </div>
                         </div>
                     </form>
+                </div>    
 
                 <div id="taskDetailBtnBox">
                     <button onClick={handleDelete}>삭제하기</button>

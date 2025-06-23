@@ -1,0 +1,7 @@
+#task-updateTitle {
+    margin-bottom: 35px;
+}
+
+#explanationUpdate, #deadlineUpdate, #managerUpdate, #tagUpdate, #attachUpdate {
+    margin-top: 10px;
+}

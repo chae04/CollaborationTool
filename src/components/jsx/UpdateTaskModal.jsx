@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Modal from "react-modal";
+import '../css/UpdateTaskModal.css';
 import { useParams } from "react-router-dom";
 
 function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, users = [] }) {
@@ -92,15 +93,18 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
       style={{
         content: {
           width: "40%",
-          height: "65%",
-          left: "30%",
-          top: "20%",
+          height: "70%",
+          left: "50%",
+          top: "50%",
+          transform: 'translate(-50%, -50%)',
+          padding: '50px'
         },
         overlay: { zIndex: 2000 },
       }}
     >
-      <h2>업무 수정</h2>
+      <h2 id="task-updateTitle">업무 수정</h2>
       <form onSubmit={handleSubmit}>
+        <h4>제목</h4>
         <input
           type="text"
           placeholder="스크럼 제목"
@@ -108,7 +112,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
         />
 
-        <h4>설명</h4>
+        <h4 id="explanationUpdate">설명</h4>
         <input
           type="text"
           placeholder="설명 입력"
@@ -116,7 +120,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
         />
 
-        <h4>마감기한</h4>
+        <h4 id="deadlineUpdate">마감기한</h4>
         <input
           type="date"
           min={new Date().toISOString().split("T")[0]}
@@ -124,7 +128,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
           onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
         />
 
-        <h4 id="manager">담당자</h4>
+        <h4 id="managerUpdate">담당자</h4>
         <select
           value={formData.assignee_email}
           onChange={(e) => setFormData({ ...formData, assignee_email: e.target.value })}
@@ -137,7 +141,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
           ))}
         </select>
 
-        <h4 id="tag">태그 (쉼표로 구분)</h4>
+        <h4 id="tagUpdate">태그 (쉼표로 구분)</h4>
         <input
           type="text"
           placeholder="예: apple,banana"
@@ -145,7 +149,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
           onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
         />
 
-        <h4>파일 첨부</h4>
+        <h4 id="attachUpdate">파일 첨부</h4>
         <input
           type="file"
           onChange={(e) => setFile(e.target.files[0])}
