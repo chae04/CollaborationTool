@@ -22,22 +22,22 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
       return;
     }
 
-    // ✅ 먼저 프로젝트 데이터 설정
+    // 먼저 프로젝트 데이터 설정
     setProjectData({
       name: projectName,
       description: projectDescription,
       access: projectAccess
     });
 
-    // ✅ 초대 모달 열기
+    // 초대 모달 열기
     setIsInviteModalOpen(true);
 
-    // ✅ 그 후에 입력 필드 초기화
+    // 그 후에 입력 필드 초기화
     setProjectName('');
     setProjectDescription('');
     setProjectAccess('');
 
-    // ✅ 현재 모달 닫기
+    // 현재 모달 닫기
     onRequestClose();
   };
 
@@ -50,7 +50,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
         contentLabel='프로젝트 생성'
         style={{
           content: {
-            width: '40%',
+            width: '500px',
             height: '40%',
             left: '50%',
             top: '50%',
@@ -89,7 +89,7 @@ function CreateProjectModal({ isOpen, onRequestClose }) {
         <button onClick={onRequestClose}>취소</button>
       </Modal>
 
-      {/* ✅ 초대 모달로 데이터 전달 */}
+      {/* 초대 모달로 데이터 전달 */}
       <InviteModal
         isOpen={isInviteModalOpen}
         onRequestClose={() => setIsInviteModalOpen(false)}

@@ -6,7 +6,7 @@ import api from '../../utils/axios';
 
 function InviteModal({ isOpen, onRequestClose, projectData }) {
     const navigate = useNavigate();
-    
+
     const [inviteEmail, setInviteEmail] = useState('');
     const [selectedRole, setSelectedRole] = useState('');
     const [members, setMembers] = useState([]); // 팀원은 배열로
@@ -26,58 +26,64 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
     const handleAddMember = (e) => {
         e.preventDefault();
 
-        // 여기서 입력검사하고
+        if (!inviteEmail.trim() || !selectedRole) {
+            alert("이메일과 역할을 모두 입력해줘!");
+            return;
+        }
 
-        setMembers([...members, { email: inviteEmail, role: selectedRole }]);
+        setMembers([...members, { email: inviteEmail.trim(), role: selectedRole }]);
 
-        // 입력필드 초기회
         setInviteEmail('');
         setSelectedRole('');
-    }
-
-    const handleCreateProject = async (e) => {
-    e.preventDefault();
-
-    const token = localStorage.getItem("token");
-    const userInfo = JSON.parse(localStorage.getItem("user_info"));
-
-    if (!token || !userInfo) {
-        alert("로그인이 만료되었습니다. 다시 로그인해주세요.");
-        navigate("/");
-        return;
-    }
-
-    const isSelfIncluded = members.some(m => m.email === userInfo.email);
-
-    const projectMembers = isSelfIncluded
-        ? members
-        : [...members, { email: userInfo.email, role: "admin" }];
-
-    const finalProjectData = {
-        name: projectData.name,
-        description: projectData.description,
-        ownerId: userInfo.email,
-        members: projectMembers,
-        access: projectData.access
     };
 
-    try {
-        const response = await api.post("/api/project/", finalProjectData);
+    const handleRemoveMember = (indexToRemove) => {
+        setMembers(members.filter((_, index) => index !== indexToRemove));
+    };
 
-        console.log('프로젝트 생성 성공: ', response.data);
-        setApiMessage('프로젝트 생성 성공');
-        onRequestClose();
-        navigate(`/Home/${response.data.project_id}`);
+    const handleCreateProject = async (e) => {
+        e.preventDefault();
 
-    } catch (error) {
-        console.error('프로젝트 생성 실패: ', error.response?.data || error.message);
-        const errorMessage =
-        error.response?.data?.error ||
-        error.response?.data?.detail ||
-        '프로젝트 생성 실패';
-        setApiMessage(errorMessage);
-        alert(errorMessage);
-    }
+        const token = localStorage.getItem("token");
+        const userInfo = JSON.parse(localStorage.getItem("user_info"));
+
+        if (!token || !userInfo) {
+            alert("로그인이 만료되었습니다. 다시 로그인해주세요.");
+            navigate("/");
+            return;
+        }
+
+        const isSelfIncluded = members.some(m => m.email === userInfo.email);
+
+        const projectMembers = isSelfIncluded
+            ? members
+            : [...members, { email: userInfo.email, role: "admin" }];
+
+        const finalProjectData = {
+            name: projectData.name,
+            description: projectData.description,
+            ownerId: userInfo.email,
+            members: projectMembers,
+            access: projectData.access
+        };
+
+        try {
+            const response = await api.post("/api/project/", finalProjectData);
+
+            console.log('프로젝트 생성 성공: ', response.data);
+            setApiMessage('프로젝트 생성 성공');
+            onRequestClose();
+            navigate(`/Home/${response.data.project_id}`);
+
+        } catch (error) {
+            console.error('프로젝트 생성 실패: ', error.response?.data || error.message);
+            const errorMessage =
+                error.response?.data?.error ||
+                error.response?.data?.detail ||
+                '프로젝트 생성 실패';
+            setApiMessage(errorMessage);
+            alert(errorMessage);
+        }
     };
 
     return (
@@ -87,7 +93,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
             contentLabel='팀 초대'
             style={{
                 content: {
-                    width: '40%',
+                    width: '500px',
                     height: '40%',
                     left: '50%',
                     top: '50%',
@@ -110,6 +116,33 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
                 <button onClick={handleAddMember}>추가</button>
                 <button onClick={handleCreateProject}>완료</button>
             </form>
+
+            <div className="member-list">
+                <h4>현재 초대된 멤버</h4>
+                {members.length === 0 ? (
+                    <p>아직 아무도 없음 😢</p>
+                ) : (
+                    <ul>
+                        {members.map((member, index) => (
+                            <li key={index} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                <span id='inviteDeleteBtnBox'>
+                                    {member.email} ({member.role})
+                                    <button
+                                        type="button"
+                                        onClick={() => handleRemoveMember(index)}
+                                        id="remove-member-button"
+                                    >
+                                        &times;
+                                    </button>
+                                </span>
+
+
+                            </li>
+                        ))}
+                    </ul>
+
+                )}
+            </div>
         </Modal>
     )
 }
