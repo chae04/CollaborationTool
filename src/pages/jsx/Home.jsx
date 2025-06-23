@@ -156,7 +156,7 @@ function Home() {
                   <button id='doneBtn' className={selectedTab === 'done' ? 'selected' : ''} onClick={() => setSelectedTab('done')}>완료</button>
                   <button id='createTaskBtn' onClick={() => setIsCreateModalOpen(true)}>
                     <img src={addImg} alt="이슈 추가" style={{ width: '10px', marginRight: '6px' }} />
-                    이슈 만들기
+                    Task 추가
                   </button>
                 </div>
 
