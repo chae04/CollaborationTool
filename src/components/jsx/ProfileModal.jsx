@@ -23,11 +23,9 @@ function ProfileModal({ isOpen, onRequestClose, userInfo }) {
           zIndex: 2000
         }
       }}
-
     >
       <h2>사용자 정보</h2>
-      <p>이름: {userInfo?.name || '없음'}</p>
-      <p>이메일: {userInfo?.email || '없음'}</p>
+      <p>이메일: {userInfo?.email || userInfo?.user_id || '없음'}</p>
       <button onClick={onRequestClose}>닫기</button>
     </Modal>
   );

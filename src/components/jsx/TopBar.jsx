@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../css/TopBar.css';
-import Profile from './ProfileModal';
+import ProfileModal from './ProfileModal';
 import NotificationModal from './NotificationModal.jsx';
 import sideBarImg from '../../img/sideBar.png';
 import BellImg from '../../img/bell.png';
@@ -12,32 +12,44 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
   const [userInfo, setUserInfo] = useState(null);
   const [notifications, setNotifications] = useState([]);
 
-  // 사용자 정보 가져오기
-  const fetchUserInfo = async () => {
+  const parseJwt = (token) => {
     try {
-      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me/`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "Content-Type": "application/json",
-        },
-      });
-      if (!res.ok) throw new Error('유저 정보 가져오기 실패');
-      const data = await res.json();
-      setUserInfo(data);
-    } catch (err) {
-      console.error('사용자 정보 에러:', err);
-      setUserInfo(null);
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map(c => `%${('00' + c.charCodeAt(0).toString(16)).slice(-2)}`)
+          .join('')
+      );
+      return JSON.parse(jsonPayload);
+    } catch (e) {
+      console.error("JWT 파싱 오류:", e);
+      return null;
     }
   };
 
-  // 프로필 열릴 때 유저 정보 불러오기
   useEffect(() => {
-    if (isProfileOpen) {
-      fetchUserInfo();
+    if (!isProfileOpen) return;
+
+    const token = localStorage.getItem("token");
+    if (!token) {
+      setUserInfo(null);
+      return;
+    }
+
+    const decoded = parseJwt(token);
+    if (decoded) {
+      setUserInfo({
+        name: decoded.name || '',
+        email: decoded.user_id || '', // <- 요기 바뀐 부분
+        lastLogin: decoded.last_login || '',
+      });
+    } else {
+      setUserInfo(null);
     }
   }, [isProfileOpen]);
 
-  // 알림 목록 가져오기
   useEffect(() => {
     if (!isNotificationOpen) return;
 
@@ -49,16 +61,11 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
             "Content-Type": "application/json",
           },
         });
+
         if (!res.ok) throw new Error('알림 불러오기 실패');
 
         const data = await res.json();
-
-        if (Array.isArray(data)) {
-          setNotifications(data);
-        } else {
-          console.warn("알림 응답이 배열이 아님:", data);
-          setNotifications([]);
-        }
+        setNotifications(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error('알림 API 오류:', err);
         setNotifications([]);
@@ -68,14 +75,6 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     fetchNotifications();
   }, [isNotificationOpen]);
 
-  const openProfile = () => {
-    setIsProfileOpen(true);
-  };
-
-  const openNotification = () => {
-    setIsNotificationOpen(true);
-  };
-
   return (
     <div id='topBar'>
       <img
@@ -84,8 +83,8 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
         alt='사이드바'
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       />
-      <img src={BellImg} alt='알림이미지' id='bellImg' onClick={openNotification} />
-      <img src={ProfileImg} alt='프로필이미지' id='profileImg' onClick={openProfile} />
+      <img src={BellImg} alt='알림' id='bellImg' onClick={() => setIsNotificationOpen(true)} />
+      <img src={ProfileImg} alt='프로필' id='profileImg' onClick={() => setIsProfileOpen(true)} />
 
       <NotificationModal
         isOpen={isNotificationOpen}
@@ -93,12 +92,10 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
         notifications={notifications}
       />
 
-      <Profile
-        name={userInfo ? userInfo.name : ''}
-        email={userInfo ? userInfo.email : ''}
-        lastLogin={userInfo ? userInfo.lastLogin : ''}
+      <ProfileModal
         isOpen={isProfileOpen}
         onRequestClose={() => setIsProfileOpen(false)}
+        userInfo={userInfo}
       />
     </div>
   );
