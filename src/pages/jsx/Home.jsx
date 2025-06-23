@@ -146,7 +146,7 @@ function Home() {
                   {/* {selectedProject?.members?.some(
                     (m) => m.email === userInfo?.email && m.role === 'admin'
                   ) && ( */}
-                  <ManageProjectModal projectId={selectedProject.id} />
+                  <ManageProjectModal project={selectedProject} />
                   {/* )} */}
                 </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Modal from 'react-modal';
 import '../css/InviteModal.css';
@@ -11,6 +11,15 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
     const [selectedRole, setSelectedRole] = useState('');
     const [members, setMembers] = useState([]); // 팀원은 배열로
     const [apiMessage, setApiMessage] = useState('');
+
+    useEffect(() => {
+        if (!isOpen) {
+            setInviteEmail('');
+            setSelectedRole('');
+            setMembers([]);
+            setApiMessage('');
+        }
+    }, [isOpen]);
 
     // 초대할 이메일
     const handleInviteEmail = (e) => {
@@ -125,16 +134,14 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
                     <ul>
                         {members.map((member, index) => (
                             <li key={index} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <span id='inviteDeleteBtnBox'>
-                                    {member.email} ({member.role})
-                                    <button
-                                        type="button"
-                                        onClick={() => handleRemoveMember(index)}
-                                        id="remove-member-button"
-                                    >
-                                        &times;
-                                    </button>
-                                </span>
+                                <span>{member.email} ({member.role})</span>
+                                <button
+                                    type="button"
+                                    onClick={() => handleRemoveMember(index)}
+                                    className="remove-member-button"
+                                >
+                                    &times;
+                                </button>
 
 
                             </li>

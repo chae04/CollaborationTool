@@ -2,16 +2,22 @@ import React, { useState } from 'react';
 import '../css/ManageProjectModal.css';
 import manageProjectImg from '../../img/manageProject.png';
 import Modal from 'react-modal';
-import AddMemberModal from './AddMemberModal.jsx';
+import AddMemberModal from './AddMemberModal';
 
-function ManageProjectModal({ projectId }) {
-    const [isManageProjectOpen, setIsManageProjectOpen] = useState(false); // 프로젝트 관리 모달 열렸는지 확인
+function ManageProjectModal({ project }) {
+    const [isManageProjectOpen, setIsManageProjectOpen] = useState(false);
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+
+    if (!project) return null; // 조건문은 여기 있어야 useState 위로 안 가도록
 
     const handleInvite = (e) => {
         e.preventDefault();
         setIsManageProjectOpen(false);
         setIsInviteModalOpen(true);
+    };
+
+    const handleCloseInviteModal = () => {
+        setIsInviteModalOpen(false);
     };
 
     const handleDeleteProject = async () => {
@@ -21,7 +27,7 @@ function ManageProjectModal({ projectId }) {
         const token = localStorage.getItem('token');
 
         try {
-            const res = await fetch(`${process.env.REACT_APP_API_URL}/projects/${projectId}/delete/`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/projects/${project.id}/delete/`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -43,38 +49,43 @@ function ManageProjectModal({ projectId }) {
         }
     };
 
-
     return (
         <div>
-            <img id='manageProjectImg' src={manageProjectImg} onClick={() => setIsManageProjectOpen(true)} />
+            <img
+                id="manageProjectImg"
+                src={manageProjectImg}
+                onClick={() => setIsManageProjectOpen(true)}
+                alt="프로젝트 관리"
+            />
             <Modal
                 isOpen={isManageProjectOpen}
+                onRequestClose={() => setIsManageProjectOpen(false)}
+                contentLabel="프로젝트 관리"
                 style={{
                     content: {
                         width: '20%',
                         height: '18%',
-                        left: '27%',
-                        top: '13%'
+                        left: '20%',
+                        top: '13%',
                     },
                     overlay: {
-                        zIndex: 2000
-                    }
+                        zIndex: 2000,
+                    },
                 }}
             >
                 <button onClick={handleInvite}>사용자 추가</button>
                 <button onClick={handleDeleteProject}>프로젝트 삭제</button>
-
                 <button onClick={() => setIsManageProjectOpen(false)}>닫기</button>
             </Modal>
 
-            {/* 팀원 초대 모달 */}
             <AddMemberModal
                 isOpen={isInviteModalOpen}
-                onRequestClose={() => setIsInviteModalOpen(false)}
-                projectId={projectId}
+                onRequestClose={handleCloseInviteModal}
+                projectId={project.id}
+                existingMembers={project.members || []}
             />
         </div>
-    )
+    );
 }
 
 export default ManageProjectModal;
