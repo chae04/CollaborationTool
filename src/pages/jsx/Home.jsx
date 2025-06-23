@@ -8,6 +8,9 @@ import InProgressList from '../../components/jsx/InProgressList.jsx';
 import DoneList from '../../components/jsx/DoneList.jsx';
 import addImg from '../../img/add.png';
 import CreateTaskModal from "../../components/jsx/CreateTaskModal.jsx";
+import membersImg from '../../img/members.png';
+import MemberModal from '../../components/jsx/MembersModal.jsx';
+
 import '../css/Home.css';
 
 function Home() {
@@ -18,11 +21,12 @@ function Home() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
   const [taskRefreshFlag, setTaskRefreshFlag] = useState(false);
+  const [isMemberModalOpen, setIsMemberModalOpen] = useState(false);
 
   const { projectId } = useParams();
   const navigate = useNavigate();
 
-  // ✅ JWT 토큰 디코딩 함수
+  // JWT 토큰 디코딩 함수
   const parseJwt = (token) => {
     try {
       const base64Url = token.split('.')[1];
@@ -40,7 +44,7 @@ function Home() {
     }
   };
 
-  // ✅ 프론트에서 로그인 사용자 정보 추출
+  // 프론트에서 로그인 사용자 정보 추출
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) return;
@@ -143,12 +147,25 @@ function Home() {
               <div>
                 <div id='projectHeader'>
                   <h2>{selectedProject.name}</h2>
-                  {selectedProject?.members?.some(
-                    m => m.email === userInfo?.user_id && m.role === 'admin'
-                  ) && (
-                      <ManageProjectModal project={selectedProject} />
-                    )}
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    {/* 관리자 전용 */}
+                    {selectedProject?.members?.some(
+                      m => m.email === userInfo?.user_id && m.role === 'admin'
+                    ) && (
+                        <ManageProjectModal project={selectedProject} />
+                      )}
+
+                    {/* 멤버 보기 버튼 */}
+                    <img
+                      id='membersImg'
+                      src={membersImg}
+                      alt="멤버 목록"
+                      onClick={() => setIsMemberModalOpen(true)}
+                      style={{ width: '24px', height: '24px', cursor: 'pointer' }}
+                    />
+                  </div>
                 </div>
+
 
                 <div id='tabButtons'>
                   <button id='todoBtn' className={selectedTab === 'todo' ? 'selected' : ''} onClick={() => setSelectedTab('todo')}>할 일</button>
@@ -181,6 +198,12 @@ function Home() {
                     setTaskRefreshFlag(prev => !prev);
                   }}
                 />
+                <MemberModal
+                  isOpen={isMemberModalOpen}
+                  onRequestClose={() => setIsMemberModalOpen(false)}
+                  members={selectedProject?.members || []}
+                />
+
               </div>
             ) : null}
           </div>

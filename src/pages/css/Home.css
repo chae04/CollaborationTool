@@ -98,3 +98,7 @@ button.selected {
     margin-top: 10px;
     flex-wrap: nowrap;
 }
+
+#membersImg {
+    margin: 10px;
+}
