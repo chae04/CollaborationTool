@@ -1,5 +1,6 @@
 import React from 'react';
 import Modal from 'react-modal';
+import "../css/MembersModal.css";
 
 function MemberModal({ isOpen, onRequestClose, members }) {
   return (
@@ -10,12 +11,14 @@ function MemberModal({ isOpen, onRequestClose, members }) {
       style={{
         content: {
           width: "400px",
-          height: "400px",
+          height: "350px",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           padding: "30px",
-          borderRadius: "10px",
+          borderRadius: "10px",      
+          display: "flex",
+          flexDirection: "column", 
         },
         overlay: {
           backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -23,7 +26,7 @@ function MemberModal({ isOpen, onRequestClose, members }) {
         },
       }}
     >
-      <h2>프로젝트 멤버</h2>
+      <h2 id="members">프로젝트 멤버</h2>
       <ul>
         {members.map((member, index) => (
           <li key={index}>
@@ -31,7 +34,7 @@ function MemberModal({ isOpen, onRequestClose, members }) {
           </li>
         ))}
       </ul>
-      <button onClick={onRequestClose}>닫기</button>
+      <button id="members-close" onClick={onRequestClose}>닫기</button>
     </Modal>
   );
 }
