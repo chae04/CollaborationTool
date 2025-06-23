@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Column from './Column.jsx';
 
-function TodoList() {
+function TodoList({ refreshTrigger }) {
     const { projectId } = useParams();
     const [tasks, setTasks] = useState([]);
     const [members, setMembers] = useState([]);
@@ -29,7 +29,8 @@ function TodoList() {
             .catch(() => {
                 console.warn("할 일 데이터를 불러오는 중 오류 발생");
             });
-    }, [projectId]);
+    }, [projectId, refreshTrigger]);
+
 
     const data = tasks.map(task => ({
         id: String(task.task_number),

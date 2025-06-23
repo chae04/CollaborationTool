@@ -19,6 +19,7 @@ function Home() {
   const [selectedTab, setSelectedTab] = useState('todo');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
+  const [taskRefreshFlag, setTaskRefreshFlag] = useState(false);
   const { projectId } = useParams();
   const navigate = useNavigate();
 
@@ -105,9 +106,9 @@ function Home() {
 
 
     switch (selectedTab) {
-      case 'todo': return <TodoList />
-      case 'inProgress': return <InProgressList />
-      case 'done': return <DoneList />
+      case 'todo': return <TodoList refreshTrigger={taskRefreshFlag}/>
+      case 'inProgress': return <InProgressList refreshTrigger={taskRefreshFlag}/>
+      case 'done': return <DoneList refreshTrigger={taskRefreshFlag}/>
       default: return <div>선택된 탭이 없습니다.</div>
     }
   }
@@ -178,6 +179,7 @@ function Home() {
                   users={selectedProject.members || []}
                   onCreateSuccess={() => {
                     setIsCreateModalOpen(false);
+                    setTaskRefreshFlag(prev => !prev);
                   }}
                 />
               </div>

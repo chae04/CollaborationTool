@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Column from './Column.jsx';
 
-function InProgressList() {
+function InProgressList({ refreshTrigger }) {
   const { projectId } = useParams();
   const [tasks, setTasks] = useState([]);
   const [members, setMembers] = useState([]);
@@ -27,7 +27,7 @@ function InProgressList() {
         setMembers(data.members);
       })
       .catch(err => console.error('진행 중 업무 가져오기 실패:', err));
-  }, [projectId]);
+  }, [projectId, refreshTrigger]);
 
   const data = tasks.map(task => ({
     id: String(task.task_number),
