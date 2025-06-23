@@ -12,7 +12,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
     status: "",
     description: "",
     due_date: "",
-    tag: "",
+    tags: "",
   });
 
   const [file, setFile] = useState(null);
@@ -29,7 +29,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
       status: task.status || "",
       description: task.description || "",
       due_date: task.due_date?.substring(0, 10) || "",
-      tag: task.tag || "",
+      tags: task.tags || "",
     });
   }, [isOpen, task, users]);
 
@@ -44,6 +44,10 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
     Object.entries(formData).forEach(([key, value]) => {
       form.append(key, value);
     });
+
+    for (let pair of form.entries()) {
+      console.log(`${pair[0]}:`, pair[1]);
+    }
 
     // 삭제할 파일들
     selectedFileIdsToDelete.forEach((id) => {
@@ -145,8 +149,8 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
         <input
           type="text"
           placeholder="예: apple,banana"
-          value={formData.tag}
-          onChange={(e) => setFormData({ ...formData, tag: e.target.value })}
+          value={formData.tags}
+          onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
         />
 
         <h4 id="attachUpdate">파일 첨부</h4>

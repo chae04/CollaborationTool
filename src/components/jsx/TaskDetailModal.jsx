@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Modal from "react-modal";
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
 import "../css/TaskDetailModal.css";
@@ -12,20 +12,65 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
     const editableRef = useRef(null);
     const [comments, setComments] = useState([]);
 
+    // 댓글 목록 불러오기
+    useEffect(() => {
+        if (!task) return;
+
+        const fetchComments = async () => {
+            try {
+                const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/comments/`, {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`,
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!res.ok) throw new Error("댓글 불러오기 실패");
+
+                const data = await res.json();
+                setComments(data);
+            } catch (err) {
+                console.error("댓글 불러오기 오류:", err);
+            }
+        };
+
+        fetchComments();
+    }, [task, projectId]);
+
     if (!task) return null;
 
-    const handleAddComment = () => {
+    const handleAddComment = async () => {
         const value = editableRef.current.innerText.trim();
         if (!value) return;
-        setComments([
-            ...comments,
-            {
-                id: Date.now(),
-                user: "익명",
-                text: value
+
+        try {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/comments/create/`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    content: value
+                })
+            });
+
+            if (!res.ok) {
+                console.error("댓글 등록 실패");
+                alert("댓글 등록 실패");
+                return;
             }
-        ]);
-        editableRef.current.innerText = "";
+
+            const data = await res.json();
+            const newComment = data.comment;
+
+            setComments(prev => [...prev, newComment]);
+            editableRef.current.innerText = "";
+
+        } catch (err) {
+            console.error("댓글 등록 중 오류:", err);
+            alert("댓글 등록 중 오류 발생");
+        }
     };
 
     const handleUpdateClick = () => {
@@ -109,9 +154,9 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
 
                         <div className="comment-list">
                             {comments.map(comment => (
-                                <div className="comment-item" key={comment.id}>
+                                <div className="comment-item" key={comment.comment_number}>
                                     <span className="comment-user">{comment.user}</span>
-                                    <span className="comment-content">{comment.text}</span>
+                                    <span className="comment-content">{comment.content}</span>
                                 </div>
                             ))}
                         </div>
@@ -166,7 +211,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
                 onRequestClose={() => setIsUpdateModalOpen(false)}
                 onUpdateSuccess={() => {
                     setIsUpdateModalOpen(false);
-                    onRequestClose(); // 수정 후 닫기
+                    onRequestClose();
                 }}
                 task={selectedCard}
                 users={members}
