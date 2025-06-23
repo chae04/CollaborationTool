@@ -11,7 +11,6 @@
 
 .task-detail-left {
     flex: 2;
-    width: 100px;
     padding: 40px;
     display: flex;
     flex-direction: column;
@@ -27,26 +26,15 @@
 
 .comment-editable {
     width: 600px;
-    min-width: 0;
     min-height: 70px;
     padding: 20px;
-    border: 1px solid ccc;
+    border: 1px solid #ccc;
     border-radius: 10px;
     font-size: 1rem;
     outline: none;
     background: #fff;
     color: #222;
-    position: relative;
     box-sizing: border-box;
-}
-
-.comment-editable:empty:before {
-    content: attr(placeholder);
-    color: #bbb;
-    position: absolute;
-    pointer-events: none;
-    left: 10px;
-    top: 10px;
 }
 
 #add-comment-btn {
@@ -98,36 +86,66 @@
 }
 
 .comment-list {
-  margin-top: 15px;
-  max-height: 300px;
-  overflow-y: auto;
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
 }
 
-.comment-item {
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  border: 1px solid #ddd;
+.comment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
 }
 
-.comment-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #666;
-  margin-bottom: 6px;
+.comment-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-left strong {
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.comment-date {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 6px;
 }
 
 .comment-content {
-  font-size: 14px;
-  line-height: 1.4;
-  white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.comment-actions {
+    margin-left: 16px;
+}
+
+.comment-actions button {
+    background-color: #e74c3c;
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.comment-actions button:hover {
+    background-color: #c0392b;
 }
 
 .no-comment {
-  color: #aaa;
-  font-size: 13px;
-  text-align: center;
-  margin-top: 20px;
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 20px;
 }

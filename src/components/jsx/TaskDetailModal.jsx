@@ -73,6 +73,36 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
         setIsUpdateModalOpen(true);
     };
 
+    const handleDeleteComment = async (commentNumber) => {
+        const confirmed = window.confirm("정말 이 댓글을 삭제하시겠습니까?");
+        if (!confirmed) return;
+
+        try {
+            const res = await fetch(
+                `${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/comments/${commentNumber}/delete/`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    },
+                }
+            );
+
+            if (!res.ok) {
+                console.error("댓글 삭제 실패");
+                alert("댓글 삭제 실패");
+                return;
+            }
+
+            // 성공했으면 댓글 새로고침
+            fetchComments();
+        } catch (err) {
+            console.error("댓글 삭제 중 오류:", err);
+            alert("서버 오류로 삭제 실패");
+        }
+    };
+
+
     const handleDelete = async () => {
         const confirmed = window.confirm("정말 이 업무를 삭제하시겠습니까?");
         if (!confirmed) return;
@@ -151,19 +181,26 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
                             {comments.length > 0 ? (
                                 comments.map(comment => (
                                     <div className="comment-item" key={comment.comment_number}>
-                                        <div className="comment-meta">
-                                            <strong>{comment.user_email || '익명'}</strong>
-                                            <span className="comment-date">
-                                                {new Date(comment.created_at).toLocaleString()}
-                                            </span>
+                                        <div className="comment-row">
+                                            <div className="comment-left">
+                                                <strong>{comment.user_email || '익명'}</strong>
+                                                <span className="comment-date">
+                                                    {new Date(comment.created_at).toLocaleString()}
+                                                </span>
+                                                <div className="comment-content">{comment.content}</div>
+                                            </div>
+                                            <div className="comment-actions">
+                                                <button onClick={() => handleDeleteComment(comment.comment_number)}>삭제</button>
+                                            </div>
                                         </div>
-                                        <div className="comment-content">{comment.content}</div>
                                     </div>
+
                                 ))
                             ) : (
                                 <p className="no-comment">아직 댓글이 없습니다.</p>
                             )}
                         </div>
+
 
 
                     </div>
