@@ -3,7 +3,6 @@
 }
 
 .member-list, .existing-member-list {
-    min-height: 100px;
     margin-top: 20px;
     padding: 10px;
     border-top: 1px solid #ccc;
