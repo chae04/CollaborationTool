@@ -47,9 +47,11 @@ function CreateTaskModal({ isOpen, onRequestClose, onCreateSuccess, users = [] }
     }
 
     console.log("폼 데이터:", Object.fromEntries(form.entries()));
-
+for (let pair of form.entries()) {
+  console.log(pair[0] + ": ", pair[1]);
+}
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/create`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/create/`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
