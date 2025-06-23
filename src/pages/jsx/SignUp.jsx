@@ -180,7 +180,7 @@ function SignUp() {
         <input id="name" type="text" placeholder="이름 입력" />
 
         <hr />
-        <button id="signUpBtn" onClick={handleSignUpClick}>회원가입</button> <br />
+        <button id="signUpBtn" onClick={handleSignUpClick}>회원가입</button>
         <button id="back" onClick={() => navigate('/')}>돌아가기</button> <br />
       </form>
 
