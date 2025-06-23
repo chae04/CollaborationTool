@@ -103,7 +103,7 @@ function InviteModal({ isOpen, onRequestClose, projectData }) {
             style={{
                 content: {
                     width: '500px',
-                    height: '40%',
+                    height: '49%',
                     left: '50%',
                     top: '50%',
                     transform: 'translate(-50%, -50%)',

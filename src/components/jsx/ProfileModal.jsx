@@ -11,12 +11,14 @@ function ProfileModal({ isOpen, onRequestClose, userInfo }) {
       style={{
         content: {
           width: "400px",
-          height: "300px",
+          height: "200px",
           right: "30px",
           top: "40px",
           left: "auto",
           borderRadius: "10px",
-          padding: "20px"
+          padding: "20px",          
+          display: "flex",
+          flexDirection: "column", 
         },
         overlay: {
           backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -24,9 +26,9 @@ function ProfileModal({ isOpen, onRequestClose, userInfo }) {
         }
       }}
     >
-      <h2>사용자 정보</h2>
-      <p>이메일: {userInfo?.email || userInfo?.user_id || '없음'}</p>
-      <button onClick={onRequestClose}>닫기</button>
+      <h2 >사용자 정보</h2>
+      <p id="profile-email">이메일: {userInfo?.email || userInfo?.user_id || '없음'}</p>
+      <button id="profile-close" onClick={onRequestClose}>닫기</button>
     </Modal>
   );
 }

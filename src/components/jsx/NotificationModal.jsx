@@ -1,5 +1,6 @@
 import React from "react";
 import Modal from "react-modal";
+import "../css/NotificationModal.css";
 import NotificationList from "./NotificationList";
 
 function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick }) {
@@ -23,7 +24,7 @@ function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick 
         }
       }}
     >
-      <h3>🔔 알림 목록</h3>
+      <h3 id="notifications">🔔 알림 목록</h3>
 
       {notifications.length === 0 ? (
         <p style={{ marginTop: "20px", color: "#777", textAlign: "center" }}>
