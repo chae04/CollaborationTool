@@ -5,13 +5,17 @@ import NotificationModal from './NotificationModal.jsx';
 import sideBarImg from '../../img/sideBar.png';
 import BellImg from '../../img/bell.png';
 import ProfileImg from '../../img/Profile.png';
+import { useNavigate } from 'react-router-dom';
 
 function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
   const [notifications, setNotifications] = useState([]);
+  const navigate = useNavigate();
 
+
+  // JWT 토큰 디코딩
   const parseJwt = (token) => {
     try {
       const base64Url = token.split('.')[1];
@@ -29,6 +33,7 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     }
   };
 
+  // 프로필 열릴 때 사용자 정보 파싱
   useEffect(() => {
     if (!isProfileOpen) return;
 
@@ -42,7 +47,7 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     if (decoded) {
       setUserInfo({
         name: decoded.name || '',
-        email: decoded.user_id || '', // <- 요기 바뀐 부분
+        email: decoded.user_id || '',
         lastLogin: decoded.last_login || '',
       });
     } else {
@@ -50,6 +55,7 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     }
   }, [isProfileOpen]);
 
+  // 알림 목록 불러오기
   useEffect(() => {
     if (!isNotificationOpen) return;
 
@@ -75,6 +81,37 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
     fetchNotifications();
   }, [isNotificationOpen]);
 
+  // 알림 클릭
+  const handleNotificationClick = async (notificationId) => {
+    try {
+      // console.log('notificationId: ', notificationId.id);
+      await fetch(`${process.env.REACT_APP_API_URL}/api/notifications/${notificationId.id}/read/`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
+        },
+      });
+
+      // 클릭 후 알림 다시 불러오기 (읽음 표시 반영)
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/notifications/`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (res.ok) {
+        const updated = await res.json();
+        setNotifications(Array.isArray(updated) ? updated : []);
+      }
+
+    } catch (err) {
+      console.error("알림 읽음 처리 실패:", err);
+      alert("알림 처리 중 오류가 발생했어 😢");
+    }
+  };
+
   return (
     <div id='topBar'>
       <img
@@ -90,7 +127,9 @@ function TopBar({ isSidebarOpen, setIsSidebarOpen }) {
         isOpen={isNotificationOpen}
         onRequestClose={() => setIsNotificationOpen(false)}
         notifications={notifications}
+        onItemClick={handleNotificationClick}
       />
+
 
       <ProfileModal
         isOpen={isProfileOpen}

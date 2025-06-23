@@ -148,12 +148,7 @@ function Home() {
                 <div id='projectHeader'>
                   <h2>{selectedProject.name}</h2>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    {/* 관리자 전용 */}
-                    {selectedProject?.members?.some(
-                      m => m.email === userInfo?.user_id && m.role === 'admin'
-                    ) && (
-                        <ManageProjectModal project={selectedProject} />
-                      )}
+                    
 
                     {/* 멤버 보기 버튼 */}
                     <img
@@ -163,6 +158,13 @@ function Home() {
                       onClick={() => setIsMemberModalOpen(true)}
                       style={{ width: '24px', height: '24px', cursor: 'pointer' }}
                     />
+
+                    {/* 관리자 전용 */}
+                    {selectedProject?.members?.some(
+                      m => m.email === userInfo?.user_id && m.role === 'admin'
+                    ) && (
+                        <ManageProjectModal project={selectedProject} />
+                      )}
                   </div>
                 </div>
 
