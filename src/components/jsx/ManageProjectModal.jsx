@@ -73,7 +73,7 @@ function ManageProjectModal({ project }) {
                     },
                 }}
             >
-                <button onClick={handleInvite}>사용자 추가</button>
+                <button onClick={handleInvite}>팀원 추가</button>
                 <button onClick={handleDeleteProject}>프로젝트 삭제</button>
                 <button onClick={() => setIsManageProjectOpen(false)}>닫기</button>
             </Modal>
