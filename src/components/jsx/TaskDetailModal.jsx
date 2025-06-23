@@ -48,7 +48,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
         if (!confirmed) return;
 
         try {
-            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/delete`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/delete/`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("token")}`,

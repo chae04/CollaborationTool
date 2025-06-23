@@ -14,7 +14,7 @@ function Column({ cards, members, onStatusUpdate }) {
 
         try {
             const response = await fetch(
-                `${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${taskId}/detail`,
+                `${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${taskId}/detail/`,
                 {
                     method: 'GET',
                     headers: {

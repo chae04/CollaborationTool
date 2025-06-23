@@ -55,7 +55,7 @@ function UpdateTaskModal({ isOpen, onRequestClose, onUpdateSuccess, task = {}, u
     }
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/update`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/update/`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,

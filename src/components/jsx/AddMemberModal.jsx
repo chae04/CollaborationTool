@@ -67,7 +67,7 @@ function AddMemberModal({ isOpen, onRequestClose, projectId, existingMembers: in
 
         for (const member of members) {
             try {
-                const res = await fetch(`${process.env.REACT_APP_API_URL}/projects/${projectId}/invite`, {
+                const res = await fetch(`${process.env.REACT_APP_API_URL}/projects/${projectId}/invite/`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
