@@ -9,7 +9,7 @@ function NotificationList({ notifications = [], onItemClick }) {
       {notifications.map((n) => (
         <li
           key={n.id}
-          onClick={() => onItemClick?.(n.id)}
+          onClick={() => onItemClick?.(n)}
           style={{
             backgroundColor: n.is_read ? "#eee" : "#fff",
             padding: "10px",
@@ -27,5 +27,4 @@ function NotificationList({ notifications = [], onItemClick }) {
     </ul>
   );
 }
-
 export default NotificationList;
