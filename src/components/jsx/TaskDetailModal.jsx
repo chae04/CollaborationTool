@@ -11,36 +11,37 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
     const { projectId } = useParams();
     const editableRef = useRef(null);
     const [comments, setComments] = useState([]);
+    const [commentInput, setCommentInput] = useState("");
 
     // 댓글 목록 불러오기
-    useEffect(() => {
+    const fetchComments = async () => {
         if (!task) return;
 
-        const fetchComments = async () => {
-            try {
-                const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/comments/`, {
-                    headers: {
-                        Authorization: `Bearer ${localStorage.getItem("token")}`,
-                        "Content-Type": "application/json"
-                    }
-                });
+        try {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${task.task_number}/comments/`, {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    "Content-Type": "application/json"
+                }
+            });
 
-                if (!res.ok) throw new Error("댓글 불러오기 실패");
+            if (!res.ok) throw new Error("댓글 불러오기 실패");
 
-                const data = await res.json();
-                setComments(data);
-            } catch (err) {
-                console.error("댓글 불러오기 오류:", err);
-            }
-        };
+            const data = await res.json();
+            setComments(data);
+        } catch (err) {
+            console.error("댓글 불러오기 오류:", err);
+        }
+    };
 
+    useEffect(() => {
         fetchComments();
     }, [task, projectId]);
 
     if (!task) return null;
 
     const handleAddComment = async () => {
-        const value = editableRef.current.innerText.trim();
+        const value = commentInput.trim();
         if (!value) return;
 
         try {
@@ -50,9 +51,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
                     Authorization: `Bearer ${localStorage.getItem("token")}`,
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    content: value
-                })
+                body: JSON.stringify({ content: value })
             });
 
             if (!res.ok) {
@@ -61,12 +60,8 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
                 return;
             }
 
-            const data = await res.json();
-            const newComment = data.comment;
-
-            setComments(prev => [...prev, newComment]);
-            editableRef.current.innerText = "";
-
+            setCommentInput("");  // 입력창 비우기
+            fetchComments();      // 댓글 다시 불러오기
         } catch (err) {
             console.error("댓글 등록 중 오류:", err);
             alert("댓글 등록 중 오류 발생");
@@ -134,32 +129,43 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSucces
 
                         <strong>댓글</strong>
                         <div className="commentRow">
-                            <div
+                            <textarea
                                 className="comment-editable"
-                                contentEditable="true"
                                 placeholder="댓글 추가..."
-                                suppressContentEditableWarning={true}
-                                ref={editableRef}
+                                value={commentInput}
+                                onChange={(e) => setCommentInput(e.target.value)}
                                 style={{
                                     minHeight: "80px",
                                     padding: "10px",
                                     border: "1px solid #ccc",
                                     borderRadius: "10px",
                                     fontSize: "13px",
-                                    outline: "none"
+                                    outline: "none",
+                                    width: "100%"
                                 }}
                             />
                             <button id="add-comment-btn" type="button" onClick={handleAddComment}>댓글 추가</button>
                         </div>
 
                         <div className="comment-list">
-                            {comments.map(comment => (
-                                <div className="comment-item" key={comment.comment_number}>
-                                    <span className="comment-user">{comment.user}</span>
-                                    <span className="comment-content">{comment.content}</span>
-                                </div>
-                            ))}
+                            {comments.length > 0 ? (
+                                comments.map(comment => (
+                                    <div className="comment-item" key={comment.comment_number}>
+                                        <div className="comment-meta">
+                                            <strong>{comment.user_email || '익명'}</strong>
+                                            <span className="comment-date">
+                                                {new Date(comment.created_at).toLocaleString()}
+                                            </span>
+                                        </div>
+                                        <div className="comment-content">{comment.content}</div>
+                                    </div>
+                                ))
+                            ) : (
+                                <p className="no-comment">아직 댓글이 없습니다.</p>
+                            )}
                         </div>
+
+
                     </div>
 
                     <form id="DetailTaskForm">
