@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Column from './Column.jsx';
 
-function DoneList({ refreshTrigger }) {
+function DoneList({ refreshTrigger, setTaskRefreshFlag }) {
   const { projectId } = useParams();
   const [tasks, setTasks] = useState([]);
   const [members, setMembers] = useState([]);
@@ -33,6 +33,8 @@ function DoneList({ refreshTrigger }) {
   const data = tasks.map(task => ({
     id: String(task.task_number),
     content: task.title,
+    status: task.status,
+    description: task.description,
   }));
 
   return (
@@ -40,7 +42,12 @@ function DoneList({ refreshTrigger }) {
       {data.length === 0 ? (
         <p style={{ textAlign: 'center', marginTop: '20px' }}>완료된 일이 없습니다.</p>
       ) : (
-        <Column cards={data} title="done" members={members} />
+        <Column
+          cards={data}
+          title="done"
+          members={members}
+          onStatusUpdate={() => setTaskRefreshFlag(prev => !prev)}
+        />
       )}
     </div>
   );

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Column from './Column.jsx';
 
-function TodoList({ refreshTrigger }) {
+function TodoList({ refreshTrigger, setTaskRefreshFlag }) {
     const { projectId } = useParams();
     const [tasks, setTasks] = useState([]);
     const [members, setMembers] = useState([]);
@@ -35,6 +35,8 @@ function TodoList({ refreshTrigger }) {
     const data = tasks.map(task => ({
         id: String(task.task_number),
         content: task.title,
+        status: task.status,
+        description: task.description,
     }));
 
     return (
@@ -42,7 +44,12 @@ function TodoList({ refreshTrigger }) {
             {data.length === 0 ? (
                 <p style={{ textAlign: 'center', marginTop: '20px' }}>할 일이 없습니다.</p>
             ) : (
-                <Column cards={data} title="todo" members={members} />
+                <Column
+                    cards={data}
+                    title="todo"
+                    members={members}
+                    onStatusUpdate={() => setTaskRefreshFlag(prev => !prev)}
+                />
             )}
         </div>
     );

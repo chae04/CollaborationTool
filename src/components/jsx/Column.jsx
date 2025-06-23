@@ -4,7 +4,7 @@ import TaskComponent from './TaskComponent.jsx';
 import TaskDetailModal from './TaskDetailModal';
 import { useParams } from "react-router-dom";
 
-function Column({ cards, members }) {
+function Column({ cards, members, onStatusUpdate }) {
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
     const [selectedTask, setSelectedTask] = useState(null);
     const { projectId } = useParams();
@@ -49,7 +49,11 @@ function Column({ cards, members }) {
         <div className="col">
             {cards.map(card => (
                 <div key={card.id} onClick={() => handleOpenDetailModal(card.id)}>
-                    <TaskComponent componentId={card.id} card={card} />
+                    <TaskComponent
+                        componentId={card.id}
+                        card={card}
+                        onStatusUpdate={onStatusUpdate}
+                    />
                 </div>
             ))}
 

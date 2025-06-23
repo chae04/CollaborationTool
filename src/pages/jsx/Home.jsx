@@ -20,6 +20,7 @@ function Home() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
   const [taskRefreshFlag, setTaskRefreshFlag] = useState(false);
+  // const [refreshTrigger, setRefreshTrigger] = useState(false);
   const { projectId } = useParams();
   const navigate = useNavigate();
 
@@ -106,9 +107,9 @@ function Home() {
 
 
     switch (selectedTab) {
-      case 'todo': return <TodoList refreshTrigger={taskRefreshFlag}/>
-      case 'inProgress': return <InProgressList refreshTrigger={taskRefreshFlag}/>
-      case 'done': return <DoneList refreshTrigger={taskRefreshFlag}/>
+      case 'todo': return <TodoList refreshTrigger={taskRefreshFlag}   setTaskRefreshFlag={setTaskRefreshFlag}/>
+      case 'inProgress': return <InProgressList refreshTrigger={taskRefreshFlag}   setTaskRefreshFlag={setTaskRefreshFlag}/>
+      case 'done': return <DoneList refreshTrigger={taskRefreshFlag}   setTaskRefreshFlag={setTaskRefreshFlag}/>
       default: return <div>선택된 탭이 없습니다.</div>
     }
   }

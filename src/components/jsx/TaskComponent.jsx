@@ -1,7 +1,7 @@
 import '../css/TaskComponent.css';
 import { useParams } from "react-router-dom";
 
-function TaskComponent({ componentId, card }) {
+function TaskComponent({ componentId, card, onStatusUpdate }) {
     const { projectId } = useParams();
     const token = localStorage.getItem("token");
 
@@ -13,7 +13,7 @@ function TaskComponent({ componentId, card }) {
 
         try {
             const res = await fetch(`${process.env.REACT_APP_API_URL}/api/projects/${projectId}/tasks/${taskNumber}/update/`, {
-                method: "PUT",  
+                method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`
@@ -25,10 +25,10 @@ function TaskComponent({ componentId, card }) {
 
             const contentType = res.headers.get("content-type");
 
-            // ✅ JSON 아닌 응답이면 텍스트 출력
+            // JSON 아닌 응답이면 텍스트 출력
             if (!contentType || !contentType.includes("application/json")) {
                 const rawText = await res.text();
-                console.error("서버 응답이 JSON 아님:", rawText);
+                console.error("서버 응답이 JSON 아님");
                 alert("서버 오류: JSON 아닌 응답을 받았습니다.");
                 return;
             }
@@ -38,9 +38,12 @@ function TaskComponent({ componentId, card }) {
             if (!res.ok) {
                 console.error('업데이트 실패:', data);
                 alert(data.error || '업데이트 실패');
-            } else {
-                console.log('업데이트 성공:', data.message);
             }
+            else {
+                console.log('업데이트 성공:', data.message);
+                onStatusUpdate && onStatusUpdate();
+            }
+
 
         } catch (err) {
             console.error('요청 자체가 실패함:', err);
@@ -65,7 +68,7 @@ function TaskComponent({ componentId, card }) {
 
             <select
                 className="status-select"
-                value={card.status}
+                value={card.status || "To Do"}
                 onChange={handleStatusChange}
                 onClick={(e) => e.stopPropagation()}
             >
@@ -73,6 +76,7 @@ function TaskComponent({ componentId, card }) {
                 <option value="In Progress">In Progress</option>
                 <option value="Done">Done</option>
             </select>
+
         </div>
     );
 }
