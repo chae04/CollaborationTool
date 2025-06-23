@@ -16,18 +16,17 @@ function AddMemberModal({ isOpen, onRequestClose, projectId, existingMembers: in
     const handleRole = (e) => setSelectedRole(e.target.value);
 
     useEffect(() => {
-    if (isOpen && initialMembers?.length > 0) {
-        setExistingMembers(initialMembers);
-    }
+        if (isOpen && initialMembers?.length > 0) {
+            setExistingMembers(initialMembers);
+        }
 
-    if (!isOpen) {
-        setMembers([]);
-        setApiMessage('');
-        setInviteEmail('');
-        setSelectedRole('');
-    }
-}, [isOpen, initialMembers]);
-
+        if (!isOpen) {
+            setMembers([]);
+            setApiMessage('');
+            setInviteEmail('');
+            setSelectedRole('');
+        }
+    }, [isOpen, initialMembers]);
 
     const handleRemoveMember = (indexToRemove) => {
         setMembers(members.filter((_, index) => index !== indexToRemove));
@@ -55,27 +54,54 @@ function AddMemberModal({ isOpen, onRequestClose, projectId, existingMembers: in
     const handleSubmitMembers = async (e) => {
         e.preventDefault();
 
-        const finalProjectData = { members };
+        const token = localStorage.getItem("token");
 
-        try {
-            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/${projectId}/addmember`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(finalProjectData),
-            });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                setApiMessage('멤버 추가 성공');
-                navigate(`/Home/${projectId}`);
-            } else {
-                setApiMessage(data.message || '멤버 추가 실패');
-            }
-        } catch (err) {
-            console.error('에러: ', err);
-            setApiMessage('서버 오류로 멤버 추가 실패');
+        if (!token) {
+            alert("로그인이 필요합니다.");
+            navigate("/");
+            return;
         }
+
+        let successCount = 0;
+        let failCount = 0;
+
+        for (const member of members) {
+            try {
+                const res = await fetch(`${process.env.REACT_APP_API_URL}/projects/${projectId}/invite`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({
+                        email: member.email,
+                        role: member.role
+                    }),
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    successCount++;
+                } else {
+                    console.warn(`실패: ${member.email} - ${data.error}`);
+                    failCount++;
+                }
+
+            } catch (err) {
+                console.error('에러: ', err);
+                failCount++;
+            }
+        }
+
+        if (successCount > 0) {
+            setApiMessage(`${successCount}명 초대 완료`);
+            navigate(`/Home/${projectId}`);
+        } else {
+            setApiMessage('초대 실패. 다시 시도해주세요.');
+        }
+
+        onRequestClose();
     };
 
     return (
@@ -99,7 +125,12 @@ function AddMemberModal({ isOpen, onRequestClose, projectId, existingMembers: in
         >
             <h2 id='invite-modalTitle'>팀 초대</h2>
             <form>
-                <input type='email' placeholder='이메일 입력' value={inviteEmail} onChange={handleInviteEmail} />
+                <input
+                    type='email'
+                    placeholder='이메일 입력'
+                    value={inviteEmail}
+                    onChange={handleInviteEmail}
+                />
                 <select value={selectedRole} onChange={handleRole}>
                     <option value="" disabled hidden>역할</option>
                     <option value="admin">관리자</option>
