@@ -63,7 +63,12 @@ function Column({ cards, members, onStatusUpdate }) {
                 onRequestClose={handleCloseDetailModal}
                 task={selectedTask}
                 members={members}
+                onDeleteSuccess={() => {
+                    onStatusUpdate();
+                    handleCloseDetailModal();
+                }}
             />
+
         </div>
     );
 }

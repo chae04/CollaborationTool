@@ -1,28 +1,19 @@
-import React, { useState,useRef } from "react";
+import React, { useState, useRef } from "react";
 import Modal from "react-modal";
-import '../css/TaskDetailModal.css';
 import UpdateTaskModal from "./UpdateTaskModal.jsx";
-import "../css/TaskDetail.css"
+import "../css/TaskDetailModal.css";
+import "../css/TaskDetail.css";
 import { useParams } from "react-router-dom";
 
-function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
+function TaskDetailModal({ isOpen, onRequestClose, task, members, onDeleteSuccess }) {
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedCard, setSelectedCard] = useState(null);
     const { projectId } = useParams();
     const editableRef = useRef(null);
-    const [comments, setComments] = useState([]); // 댓글 목록
+    const [comments, setComments] = useState([]);
 
     if (!task) return null;
 
-        // 댓글 입력값 읽기 (원한다면 상태로 저장 가능)
-    const handleInput = () => {
-        const value = editableRef.current.innerText;
-
-        // setState로 관리 가능: setComment(value);
-        // console.log(value);
-    };
-
-        // 댓글 추가 함수
     const handleAddComment = () => {
         const value = editableRef.current.innerText.trim();
         if (!value) return;
@@ -30,16 +21,15 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
             ...comments,
             {
                 id: Date.now(),
-                user:  "익명",
+                user: "익명",
                 text: value
             }
         ]);
-        editableRef.current.innerText = ""; // 입력창 초기화
+        editableRef.current.innerText = "";
     };
 
     const handleUpdateClick = () => {
         setSelectedCard(task);
-        console.log("수정하기로 넘길 task 정보:", task);
         setIsUpdateModalOpen(true);
     };
 
@@ -61,7 +51,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
             }
 
             alert("삭제 완료!");
-            onRequestClose(); // 상세 모달 닫기
+            if (onDeleteSuccess) onDeleteSuccess();
         } catch (err) {
             console.error("삭제 오류:", err);
             alert("서버 오류로 삭제 실패");
@@ -100,25 +90,26 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                         <strong>댓글</strong>
                         <div className="commentRow">
                             <div
-                            className="comment-editable"
-                            contentEditable="true"
-                            placeholder="댓글 추가..."
-                            suppressContentEditableWarning={true}
-                            style={{
-                                minHeight: "80px",
-                                padding: "10px",
-                                border: "1px solid #ccc",
-                                borderRadius: "10px",
-                                fontSize: "13px",
-                                outline: "none"
-                            }}
+                                className="comment-editable"
+                                contentEditable="true"
+                                placeholder="댓글 추가..."
+                                suppressContentEditableWarning={true}
+                                ref={editableRef}
+                                style={{
+                                    minHeight: "80px",
+                                    padding: "10px",
+                                    border: "1px solid #ccc",
+                                    borderRadius: "10px",
+                                    fontSize: "13px",
+                                    outline: "none"
+                                }}
                             />
-                            <button id="add-comment-btn" type="button">댓글 추가</button>
+                            <button id="add-comment-btn" type="button" onClick={handleAddComment}>댓글 추가</button>
                         </div>
-                        
+
                         <div className="comment-list">
-                                {comments.map(comment => (
-                                    <div className="comment-item" key={comment.id}>
+                            {comments.map(comment => (
+                                <div className="comment-item" key={comment.id}>
                                     <span className="comment-user">{comment.user}</span>
                                     <span className="comment-content">{comment.text}</span>
                                 </div>
@@ -150,7 +141,6 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                                     <p>태그 없음</p>
                                 )}
 
-
                                 <h4 id="attachDetail">파일 첨부</h4>
                                 {task.file_url ? (
                                     <a href={task.file_url} target="_blank" rel="noopener noreferrer">
@@ -162,7 +152,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                             </div>
                         </div>
                     </form>
-                </div>    
+                </div>
 
                 <div id="taskDetailBtnBox">
                     <button onClick={handleDelete}>삭제하기</button>
@@ -176,7 +166,7 @@ function TaskDetailModal({ isOpen, onRequestClose, task, members }) {
                 onRequestClose={() => setIsUpdateModalOpen(false)}
                 onUpdateSuccess={() => {
                     setIsUpdateModalOpen(false);
-                    onRequestClose();
+                    onRequestClose(); // 수정 후 닫기
                 }}
                 task={selectedCard}
                 users={members}
