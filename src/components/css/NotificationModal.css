@@ -1,0 +1,10 @@
+#notificationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#notificationCloseBtn {
+    width: 50px;
+    margin-bottom: 10px;
+}
