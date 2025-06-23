@@ -1,11 +1,12 @@
-#profile-modalTitle {
-    margin-bottom: 15px;
-}
-
-#profile-name {
-    margin-bottom: 10px;
-}
-
 #profile-email {
+    margin-top: 30px;
     margin-bottom: 10px;
+}
+
+#profile-close {
+  flex-direction: row;
+  justify-content: flex-end; 
+  gap: 8px;
+  margin-top: auto;        
+  border-top: 1px solid #eee;
 }

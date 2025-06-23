@@ -1,5 +1,6 @@
 import React from "react";
 import Modal from "react-modal";
+import "../css/NotificationModal.css";
 import NotificationList from "./NotificationList";
 import '../css/NotificationModal.css';
 
@@ -25,7 +26,7 @@ function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick 
       }}
     >
       <div id="notificationHeader">
-        <h3>🔔 알림 목록</h3>
+      <h3 id="notifications">🔔 알림 목록</h3>
         <button id="notificationCloseBtn" onClick={onRequestClose}>닫기</button>
       </div>
 

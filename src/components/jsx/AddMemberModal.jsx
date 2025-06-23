@@ -112,7 +112,7 @@ function AddMemberModal({ isOpen, onRequestClose, projectId, existingMembers: in
             style={{
                 content: {
                     width: '500px',
-                    height: '50%',
+                    height: '49%',
                     left: '50%',
                     top: '50%',
                     transform: 'translate(-50%, -50%)',
