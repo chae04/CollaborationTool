@@ -12,12 +12,14 @@ function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick 
       style={{
         content: {
           width: "400px",
-          height: "300px",
+          height: "400px",
           right: "80px",
           top: "40px",
           left: "auto",
           borderRadius: "10px",
-          padding: "20px"
+          padding: "20px",
+          display: "flex",
+          flexDirection: "column"
         },
         overlay: {
           backgroundColor: "rgba(0, 0, 0, 0.5)",
@@ -25,19 +27,23 @@ function NotificationModal({ isOpen, onRequestClose, notifications, onItemClick 
         }
       }}
     >
-      <div id="notificationHeader">
-      <h3 id="notifications">🔔 알림 목록</h3>
-        <button id="notificationCloseBtn" onClick={onRequestClose}>닫기</button>
+      
+      <div className="notification-modal-content">
+        <div id="notificationHeader">
+        <h3 id="notifications">🔔 알림 목록</h3>
+          <button id="notificationCloseBtn" onClick={onRequestClose}>닫기</button>
+        </div>
       </div>
 
-
-      {notifications.length === 0 ? (
-        <p style={{ marginTop: "20px", color: "#777", textAlign: "center" }}>
-          알림이 없습니다.
-        </p>
-      ) : (
-        <NotificationList notifications={notifications} onItemClick={onItemClick} />
-      )}
+      <div className="notification-list">
+        {notifications.length === 0 ? (
+          <p style={{ marginTop: "20px", color: "#777", textAlign: "center" }}>
+            알림이 없습니다.
+          </p>
+        ) : (
+          <NotificationList notifications={notifications} onItemClick={onItemClick} />
+        )}  
+      </div>
 
     </Modal>
   );

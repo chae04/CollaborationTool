@@ -1,4 +1,10 @@
+.notification-modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
 #notificationHeader {
+    position: sticky;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -10,5 +16,11 @@
 }
 
 #notifications {
-    margin-bottom: 20px;
+    margin-bottom: 3px;
+}
+
+.notification-list {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
