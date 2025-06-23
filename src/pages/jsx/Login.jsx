@@ -81,7 +81,6 @@ function Login() {
         <input id="userPw" type="password" placeholder="비밀번호 입력" />
 
         <button id="loginBtn" onClick={handleLoginClick}>로그인</button>
-        <hr />
         <GoogleAuthLogin />
         <button id="login-signUpBtn" onClick={handleSignUpClick}>회원가입</button>
       </form>
